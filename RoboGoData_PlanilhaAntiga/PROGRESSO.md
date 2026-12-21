@@ -5,9 +5,9 @@
 
 ## 1. O Que Está Funcionando
 - **Painel CRIE (`painel_crie.py`):** operacional nas 4 etapas, com indicadores ao vivo, log colorido, botão de configurações locais (`config_painel.json`, ignorado pelo Git) e suporte a empacotamento `.exe`.
-- **Etapa 1 (`triagem_planilha.py`):** modo incremental, OCR offline do Windows, reorganização de anexos invertidos e todas as regras clínicas vigentes (PrEP/COREN, CRM, Pneumo 20 × Pneumo 23, idade `>= 85`, Asma CID J45, categoria 59 e duplicatas ativas).
+- **Etapa 1 (`triagem_planilha.py`):** modo incremental, OCR offline do Windows, reorganização de anexos invertidos e todas as regras clínicas vigentes (PrEP/COREN, CRM, vacina solicitada obrigatória na prescrição médica inclusive com bloqueio de prescrição ilegível, RN prematuro para Hexa exigindo IG e peso `< 33s` [até 32s6d] ou `< 1500g`, Pneumo 20 × Pneumo 23, idade `>= 85`, Asma CID J45, categoria 59 e duplicatas ativas). Corrigida prioridade de identificação de `Hexa acelular` antes de `HB` na conferência de vacinas.
 - **Etapa 2 (`teste_pessoal.py`):** digitação de casos aprovados no Go.Data com auditoria pré-salvamento, captura de `ID GO.DATA` e tratamento de `Possible duplicates`.
-- **Etapa 3 (`conferir_avaliacoes_godata.py`):** consulta API Go.Data em modo somente leitura, preenchimento das colunas `X–AC` e repasse para aba `acompanhamento` (incluindo destaque rosa bebê para Pneumo 20 em `< 5` anos).
+- **Etapa 3 (`conferir_avaliacoes_godata.py`):** consulta API Go.Data em modo somente leitura **exclusivamente para casos com classificação vazia ou `AGUARDANDO ANÁLISE`** (protegendo alterações manuais nos casos já avaliados), mapeia dinamicamente todos os blocos `VACINA 1..N` (suportando 6, 7 ou mais vacinas e preservando `Mês de entrada`), inclui como `Negada` apenas vacinas da coluna K (`Imunobiológicos solicitados`) sem puxar extras da prescrição médica, destaca `Pneumo 20` em `< 5` anos e oferece `--reprocessar-paciente`.
 - **Etapa 4 (`atualizar_planilha_oficial_2026.py`):** atualização de `Respostas 2026` e `Inseridos no SIALE`.
 - **Versão no GitHub:** 100% sanitizada usando `env_loader.py` + `.env.example`, validada com `python -m compileall`.
 

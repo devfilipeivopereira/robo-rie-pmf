@@ -30,7 +30,9 @@ playwright install chromium
 - **Triagem simulada (sem gravar):** `python triagem_planilha.py --dry-run`
 - **Triagem real:** `python triagem_planilha.py`
 - **Digitação no Go.Data:** `python teste_pessoal.py`
-- **Conferência de avaliações:** `python conferir_avaliacoes_godata.py`
+- **Conferência de avaliações (somente `AGUARDANDO ANÁLISE` / em branco):** `python conferir_avaliacoes_godata.py`
+- **Conferência em modo simulação:** `python conferir_avaliacoes_godata.py --dry-run`
+- **Reprocessar aprazamento de um paciente específico:** `python conferir_avaliacoes_godata.py --reprocessar-paciente "NOME DO PACIENTE"`
 - **Planilha oficial 2026:** `python atualizar_planilha_oficial_2026.py`
 - **Gerar executável `.exe` (opcional):**
   ```powershell

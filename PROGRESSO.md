@@ -9,7 +9,7 @@
 
 | Projeto | Status | Resumo do Ponto Atual |
 | :--- | :--- | :--- |
-| **`RoboGoData_PlanilhaAntiga`** | **Em produção / ativo** | Todas as 4 etapas (Triagem + OCR, Digitação Go.Data, Conferência de Avaliações, Atualização Planilha Oficial 2026) e o Painel CRIE (`painel_crie.py`) estão implementados, sanitizados no repositório e validados com `compileall`. |
+| **`RoboGoData_PlanilhaAntiga`** | **Em produção / ativo** | Todas as 4 etapas e o Painel CRIE (`painel_crie.py`) ativos. Regras de vacina obrigatória na prescrição e RN prematuro (`< 33s` ou `< 1500g` com IG+peso na prescrição) reforçadas; conferência Go.Data restrita a `AGUARDANDO ANÁLISE`/vazio, com layout dinâmico (`VACINA 1..N`) e `Negada` restrita à coluna K. |
 | **`RoboGoData`** | **Funcional / validado em testes** | Script principal (`teste_pessoal.py`) pronto para o layout `RIE 2027`, validado em lote de testes (`TESTE 1` a `TESTE 9`), sanitizado com `.env` e validado com `compileall`. |
 | **`RoboTirarnotaRIE`** | **Implementado / pronto para implantação** | Arquitetura modular completa (`src/`), catálogo SIES (`data/sies_catalogo.json`), fluxo SIES mapeado (`docs/sies_fluxo.md`) e **4 testes unitários passando** (`tests/test_core.py`). Pendente apenas configuração local de credenciais/e-mails dos CSs e validação assistida de impressão em produção. |
 | **`RoboEvolucaoCelk`** | **Em planejamento** | Pasta estruturada e documentada com escopo, `.env.example` e próximos passos; código ainda não iniciado. |

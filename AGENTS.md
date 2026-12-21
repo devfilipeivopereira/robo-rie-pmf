@@ -75,6 +75,9 @@ Cada pasta de projeto também mantém seu conjunto próprio de `README.md`, `CHA
 - **Regras clínicas principais da triagem:**
   - **Médico/CRM:** parcialmente ilegível/cortado pode passar (`OK`); bloqueia apenas se `AUSENTE`.
   - **Enfermeiro (COREN):** permitido **somente** para **Usuário de PrEP (categoria 60)** (inclusive apenas com receita/formulário do medicamento); bloqueado para TARV (HIV) e todas as demais indicações.
+  - **Vacina solicitada obrigatória na prescrição médica:** toda vacina solicitada deve constar descrita na prescrição médica (bloqueia se ausente ou prescrição ilegível ao OCR); exceções únicas: PrEP (cat. `60`) e COVID 5–11 anos (cat. `59`) com duas cadernetas.
+  - **RN prematuro (Hexa acelular):** exige descrição explícita de **idade gestacional (IG) e peso ao nascimento** na prescrição médica, atendendo a **`< 33 semanas` (até 32 semanas e 6 dias)** ou **`< 1500 gramas`** ao nascimento.
+  - **Conferência no Go.Data (`conferir_avaliacoes_godata.py`):** consultar e atualizar **apenas** casos com `CLASSIFICAÇÃO GO.DATA` vazia ou `AGUARDANDO ANÁLISE` (nunca sobrescrever casos já classificados/editados manualmente); mapear dinamicamente todos os blocos `VACINA 1..N` na aba `acompanhamento`; incluir como `Negada` **apenas** vacinas da coluna K (`Imunobiológicos solicitados`), sem incluir vacinas extras que constem somente na prescrição médica.
   - **Anexos invertidos (caderneta ↔ prescrição):** passam e têm links reorganizados automaticamente na aba `CODIFICADO`.
   - **Hepatite A:** não exige exame anti-HAV.
   - **Pneumocócica 20 (`VPC20`):** barrar se a caderneta tiver `>= 2` doses de Pneumo 23 (`VPP23`); barrar se idade `>= 85` anos solicitando **apenas** VPC20.

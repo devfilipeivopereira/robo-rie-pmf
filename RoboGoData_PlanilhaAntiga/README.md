@@ -17,6 +17,8 @@ O projeto resolve o processamento diário de requisições de vacinas especiais 
      - Conferência de nome do paciente e indicação/CID nos anexos;
      - Reorganização automática de links quando caderneta e prescrição são anexadas invertidas;
      - Validação de CRM (aceita parcialmente legível; bloqueia se ausente) e COREN (permitido exclusivamente para PrEP — categoria 60);
+     - **Vacina solicitada obrigatória na prescrição médica:** exige que toda vacina solicitada conste descrita na prescrição (ou bloqueia se ausente/ilegível ao OCR; exceções únicas: PrEP cat. 60 e COVID 5–11 anos cat. 59 com duas cadernetas);
+     - **RN prematuro solicitando Hexa acelular:** exige descrição de **idade gestacional (IG) E peso ao nascimento** na prescrição médica, atendendo a **`< 33 semanas` (até 32 semanas e 6 dias)** OU **`< 1500 gramas`** ao nascimento;
      - Regra da Pneumo 20 (`VPC20`): bloqueia se constarem `>= 2` doses de Pneumo 23 (`VPP23`) ou paciente com idade `>= 85` anos solicitando apenas `VPC20`;
      - Regra de Asma (`CID J45`): exige descrição explícita de `moderada` ou `grave`;
      - Exceção da categoria `(59)` (crianças 5–11 anos — COVID-19): aceita duas cadernetas ou caderneta + prescrição;
@@ -28,9 +30,10 @@ O projeto resolve o processamento diário de requisições de vacinas especiais 
    - Preenche automaticamente as 4 abas do Go.Data via Playwright, faz upload dos anexos, trata confirmação de `Possible duplicates`, realiza auditoria pré-salvamento e grava `STATUS ROBÔ`, `DATA/HORA GO.DATA` e `ID GO.DATA` na aba `CODIFICADO`.
 
 3. **Etapa 3 — Conferência de Avaliações no Go.Data (`conferir_avaliacoes_godata.py`):**
-   - Consulta em modo **somente leitura** a API do Go.Data pelos IDs inseridos.
+   - Consulta em modo **somente leitura** a API do Go.Data **exclusivamente para casos com `CLASSIFICAÇÃO GO.DATA` vazia ou `AGUARDANDO ANÁLISE`** (nunca reconsulta nem sobrescreve casos já avaliados ou alterados manualmente).
    - Atualiza na aba `CODIFICADO` as colunas `X–AC` (Classificação, Responsável, Data, Observações, Imunobiológicos Aprazados e Conferência de Vacinas).
-   - Repassa automaticamente casos `Aprazado` e `Negado` para a aba `acompanhamento` sem duplicar registros (incluindo destaque visual para `Pneumo 20` em menores de 5 anos).
+   - Repassa automaticamente casos `Aprazado` e `Negado` para a aba `acompanhamento` com leitura dinâmica de todos os blocos `VACINA 1..N` (suportando 6, 7 ou mais campos e preservando `Mês de entrada`), incluindo como `Negada` **apenas vacinas listadas na coluna K (`Imunobiológicos solicitados`)** que não foram aprazadas (sem puxar vacinas extras que constem apenas na prescrição médica), além de destacar visualmente `Pneumo 20` em menores de 5 anos.
+   - Suporta reprocessamento pontual via `--reprocessar-paciente "NOME"`.
 
 4. **Etapa 4 — Atualização da Planilha Oficial 2026 (`atualizar_planilha_oficial_2026.py`):**
    - Sincroniza os resultados da aba `CODIFICADO` com as abas `Respostas 2026` e `Inseridos no SIALE` da planilha oficial, preservando marcações manuais feitas pela equipe.

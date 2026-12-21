@@ -13,7 +13,7 @@ O ecossistema automatiza o ciclo de vida completo das solicitações de imunobio
 1. **`RoboGoData_PlanilhaAntiga/`** — Fluxo completo da planilha RIE 2026:
    - Leitura incremental da aba `ORIGINAL` + triagem clínica + OCR offline de anexos → aba `CODIFICADO`.
    - Digitação automatizada no Go.Data (apenas casos aprovados) com gravação de `ID GO.DATA`.
-   - Consulta somente leitura das avaliações na API do Go.Data → atualização da `CODIFICADO` + alimentação da aba `acompanhamento`.
+   - Consulta somente leitura das avaliações na API do Go.Data **apenas para casos em branco ou `AGUARDANDO ANÁLISE`** → atualização da `CODIFICADO` + alimentação dinâmica (`VACINA 1..N`) da aba `acompanhamento` (marcando como `Negada` apenas vacinas da coluna K `Imunobiológicos solicitados`).
    - Sincronização com a planilha oficial 2026 (`Respostas 2026` + `Inseridos no SIALE`).
    - Interface gráfica desktop em Tkinter (`painel_crie.py`).
 2. **`RoboGoData/`** — Robô de digitação no Go.Data adaptado ao novo layout da planilha **`RIE 2027`**.

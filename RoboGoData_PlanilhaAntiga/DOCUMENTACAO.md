@@ -7,7 +7,7 @@
 | **Interface** | `painel_crie.py` | Orquestra subprocessos worker | GUI Tkinter com contadores, config local e logs |
 | **Etapa 1** | `triagem_planilha.py` | **Somente leitura** (API REST) | Aba `ORIGINAL` + Drive/OCR → Aba `CODIFICADO` + marcador `STATUS TRIAGEM` |
 | **Etapa 2** | `teste_pessoal.py` | **Escrita** (Playwright) | Casos aprovados da `CODIFICADO` → Criação no Go.Data + `STATUS ROBÔ`, `DATA/HORA GO.DATA`, `ID GO.DATA` |
-| **Etapa 3** | `conferir_avaliacoes_godata.py` | **Somente leitura** (API REST) | Casos com `ID GO.DATA` → Colunas `X–AC` da `CODIFICADO` + repasse para aba `acompanhamento` |
+| **Etapa 3** | `conferir_avaliacoes_godata.py` | **Somente leitura** (API REST) | Casos **em branco ou `AGUARDANDO ANÁLISE`** com `ID GO.DATA` → Colunas `X–AC` da `CODIFICADO` + repasse dinâmico (`VACINA 1..N`) para aba `acompanhamento` |
 | **Etapa 4** | `atualizar_planilha_oficial_2026.py` | Nenhum | `CODIFICADO` → Planilha oficial (`Respostas 2026` + `Inseridos no SIALE`) |
 
 ## 2. Regras Clínicas e Operacionais da Triagem (`triagem_planilha.py`)
@@ -16,6 +16,8 @@
 - **Validação de prescrição:**
   - Médico/CRM parcialmente ilegível/cortado passa (`OK`); bloqueia apenas se `AUSENTE`.
   - Enfermeiro (COREN): aceito **exclusivamente** para **Usuário de PrEP (categoria 60)**; bloqueado para TARV (HIV) e demais categorias.
+  - **Vacina solicitada obrigatória na prescrição médica:** toda vacina solicitada deve constar descrita na prescrição; se ausente ou prescrição ilegível ao OCR, bloqueia (`PENDÊNCIA`). Exceções únicas: PrEP (categoria `60`) e COVID 5–11 anos (categoria `59`) com duas cadernetas.
+  - **RN prematuro solicitando Hexa acelular:** exige descrição explícita de **idade gestacional (IG) E peso ao nascimento** na prescrição médica, cumprindo **`< 33 semanas` (até 32 semanas e 6 dias)** OU **`< 1500 gramas`** ao nascimento.
   - Anexos invertidos (caderneta ↔ prescrição) passam e têm os links corrigidos automaticamente na `CODIFICADO`.
   - Categoria `(59)` (crianças 5–11 anos — COVID-19) aceita caderneta + prescrição OU duas cadernetas.
 - **Critérios clínicos específicos:**
@@ -25,6 +27,12 @@
   - HIV + MPOX: manter na categoria `(2)` (não usar categoria `(68)` neste momento).
 - **Duplicatas:** compara `Nome + Nome da mãe` ou `Nome + Data de nascimento` apenas contra casos ativos (`AGUARDANDO ANÁLISE`, `Aprazado` ou sem classificação), permitindo redigitação livre de `Pendente de informações` e `Negado`.
 - **Modo incremental:** nunca limpa linhas já marcadas com `Codificado` em `STATUS TRIAGEM` (coluna T da `ORIGINAL`).
+
+## 2.1 Regras Operacionais da Conferência (`conferir_avaliacoes_godata.py`)
+- **Proteção contra sobrescrita:** consulta e grava na `CODIFICADO` **somente** linhas com `CLASSIFICAÇÃO GO.DATA` vazia ou `AGUARDANDO ANÁLISE`; casos já avaliados/editados manualmente são preservados integralmente.
+- **Layout dinâmico da aba `acompanhamento`:** mapeia automaticamente todos os blocos `VACINA 1..N` e a posição real de `Mês de entrada` a partir do cabeçalho da planilha (suportando 6, 7 ou mais campos de vacina).
+- **Regra de vacinas `Negada`:** inclui como `Negada` na aba `acompanhamento` **apenas as vacinas listadas na coluna K (`Imunobiológicos solicitados`)** que não foram aprazadas no Go.Data (sem incluir vacinas extras que constem somente na prescrição médica).
+- **Reprocessamento pontual:** suporta `--reprocessar-paciente "NOME"` para atualizar explicitamente um único paciente na `CODIFICADO` e nos slots da aba `acompanhamento`.
 
 ## 3. Variáveis de Ambiente (`env_loader.py` / `.env`)
 - `GODATA_USER`, `GODATA_PASS`, `GODATA_BASE_URL`, `GODATA_LOGIN_URL`, `GODATA_API_BASE`, `GODATA_OUTBREAK_ID`

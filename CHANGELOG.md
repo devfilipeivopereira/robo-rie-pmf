@@ -4,6 +4,11 @@ Todas as mudanças relevantes nos projetos deste repositório são registradas n
 
 ---
 
+## [2026-12-21] — Regras de Triagem (Prescrição/Prematuridade) e Proteção na Conferência Go.Data
+### Alterado
+- **`RoboGoData_PlanilhaAntiga/triagem_planilha.py`:** reforçadas as regras obrigatórias de vacina descrita na prescrição médica (incluindo bloqueio quando ilegível ao OCR) e de RN prematuro solicitando Hexa (`IG` e `peso` obrigatórios na prescrição; `< 33` semanas [até 32s6d] ou `< 1500g`), ampliando formatos de IG/peso aceitos e corrigindo a prioridade de identificação de `Hexa acelular` antes de `HB`.
+- **`RoboGoData_PlanilhaAntiga/conferir_avaliacoes_godata.py`:** conferência limitada exclusivamente a casos em branco ou `AGUARDANDO ANÁLISE` (evitando sobrescrever ajustes manuais em casos já avaliados), suporte dinâmico a todos os slots `VACINA 1..N` na aba `acompanhamento`, opção `--reprocessar-paciente` e regra de `Negada` restrita às vacinas da coluna K (`Imunobiológicos solicitados`).
+
 ## [2026-12-21] — Regra Permanente de Sincronização e Documentação Padronizada
 ### Adicionado
 - Regra permanente de trabalho configurada no Antigravity (`.agents/rules/robo-rie-pmf.md`) e consolidada em [`AGENTS.md`](./AGENTS.md) para automatizar testes, atualização de documentação, verificação de segurança e sincronização com o GitHub ao final de cada entrega.

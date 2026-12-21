@@ -2,6 +2,19 @@
 
 ---
 
+## [2026-12-21] — Regras de Prescrição/Prematuridade e Proteção na Conferência Go.Data
+### Adicionado
+- Em `triagem_planilha.py`: reforço da regra obrigatória de descrição da(s) vacina(s) solicitada(s) na prescrição médica (agora também bloqueando prescrições ilegíveis ao OCR fora das exceções de PrEP cat. 60 e COVID cat. 59 com 2 cadernetas).
+- Em `triagem_planilha.py`: suporte ampliado de formatos de idade gestacional e peso ao nascimento (`32+6`, `32 6/7`, `32s6d`, `P.N.`, `kg`/`g`) e bloqueio quando prescrição de RN prematuro solicitando Hexa estiver ilegível, sem IG/peso ou fora do critério (`< 33` semanas [até 32s6d] ou `< 1500g`).
+- Em `conferir_avaliacoes_godata.py`: leitura dinâmica de todos os blocos `VACINA 1..N` e da coluna `Mês de entrada` na aba `acompanhamento` (compatível com 6, 7 ou mais campos de vacina) e parâmetro opcional `--reprocessar-paciente`.
+
+### Alterado
+- Em `conferir_avaliacoes_godata.py`: conferência no Go.Data restrita **exclusivamente** a casos com `CLASSIFICAÇÃO GO.DATA` em branco ou `AGUARDANDO ANÁLISE`, preservando 100% dos casos já classificados e eventuais alterações manuais.
+- Em `conferir_avaliacoes_godata.py`: regra de marcação de vacinas como `Negada` na aba `acompanhamento` ajustada para considerar **apenas vacinas listadas na coluna K (`Imunobiológicos solicitados`)**, sem incluir vacinas extras que constem somente na prescrição médica.
+
+### Corrigido
+- Em `triagem_planilha.py`: corrigida a prioridade de identificação em `_chave_e_rotulo_vacina_triagem` para reconhecer `Hexa acelular` e `Imunoglobulinas` antes de componentes isolados (`HB`, `Hib`, `DTPa`, `VIP`), evitando falsos bloqueios em pedidos de Hexa.
+
 ## [2026-12-21] — Documentação Padronizada e Regra Permanente
 ### Adicionado
 - Arquivos `CHANGELOG.md`, `DOCUMENTACAO.md`, `INSTALACAO.md` e `PROGRESSO.md` em português.
