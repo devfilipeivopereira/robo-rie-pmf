@@ -47,9 +47,15 @@ Consulte o `README.md` dentro da pasta de cada projeto para o passo a passo comp
 
 ---
 
-## Para Desenvolvedores e Inteligências Artificiais
+## Documentação Padronizada do Repositório
 
-Se você (pessoa desenvolvedora ou agente de IA) vai continuar o desenvolvimento destes projetos, leia primeiro:
-- [`AGENTS.md`](./AGENTS.md) — Guia rápido de contexto, convenções, regras de segurança e comandos de validação.
-- [`docs/ARQUITETURA_E_CONTINUIDADE.md`](./docs/ARQUITETURA_E_CONTINUIDADE.md) — Arquitetura detalhada, mapa de arquivos e roadmap técnico.
+Todos os projetos seguem a mesma estrutura de documentação em português (mantida atualizada a cada alteração):
+
+- [`README.md`](./README.md) — Apresentação geral e funcionamento do ecossistema.
+- [`CHANGELOG.md`](./CHANGELOG.md) — Histórico cronológico de alterações com datas.
+- [`DOCUMENTACAO.md`](./DOCUMENTACAO.md) — Documentação técnica, integrações e segurança.
+- [`INSTALACAO.md`](./INSTALACAO.md) — Instalação, dependências e configuração em outro computador.
+- [`PROGRESSO.md`](./PROGRESSO.md) — Estado atual, pendências e próximos passos para continuidade.
+- [`AGENTS.md`](./AGENTS.md) — Regra permanente de trabalho e guia para IA/desenvolvedores.
 - [`CONTRIBUTING.md`](./CONTRIBUTING.md) — Padrões de contribuição, testes e boas práticas.
+- [`docs/ARQUITETURA_E_CONTINUIDADE.md`](./docs/ARQUITETURA_E_CONTINUIDADE.md) — Arquitetura detalhada e roadmap técnico.

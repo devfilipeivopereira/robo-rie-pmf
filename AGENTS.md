@@ -1,63 +1,69 @@
-# AGENTS.md — Guia para Continuidade por IA ou Desenvolvedores
+# AGENTS.md — Regra Permanente de Trabalho e Guia de Continuidade (`robo-rie-pmf`)
 
-Este arquivo concentra o contexto técnico essencial para que qualquer desenvolvedor ou assistente de IA consiga assumir a manutenção e evolução dos projetos do repositório **`robo-rie-pmf`** com segurança e precisão.
+Este arquivo define a **regra permanente de trabalho** e o contexto técnico obrigatório para qualquer pessoa desenvolvedora ou inteligência artificial que atuar nos projetos do repositório **`https://github.com/devfilipeivopereira/robo-rie-pmf`**.
 
 ---
 
-## 1. Idioma e Comunicação
-- Toda documentação, interface gráfica, logs para a equipe e comunicação com os operadores devem estar em **português do Brasil (`pt-BR`)**, em linguagem clara e acessível.
+## 1. Regra Permanente de Trabalho (Execução Automática Obrigatória)
 
-## 2. Estrutura do Repositório
+Sempre que concluir uma alteração, correção, melhoria ou nova funcionalidade em qualquer projeto deste repositório, execute **automaticamente** as 10 etapas abaixo (sem interromper o desenvolvimento para pedir confirmações desnecessárias):
+
+1. **Testar e validar:** verifique se as alterações estão funcionando corretamente, executando `python -m compileall -q` e todos os testes disponíveis (`python -m unittest discover -s RoboTirarnotaRIE/tests -v`, `--dry-run`, etc.).
+2. **Atualizar toda a documentação afetada (em português do Brasil — `pt-BR`):**
+   - `README.md` — apresentação e funcionamento do projeto.
+   - `CHANGELOG.md` — histórico das alterações, com datas (`AAAA-MM-DD`).
+   - `DOCUMENTACAO.md` — documentação técnica.
+   - `INSTALACAO.md` — instalação, dependências e configurações.
+   - `PROGRESSO.md` — estado atual, pendências e próximos passos.
+3. **Registrar continuidade no `PROGRESSO.md`:** inclua informações claras e suficientes para que outra inteligência artificial ou desenvolvedor consiga continuar o trabalho exatamente de onde paramos.
+4. **Verificar atualizações no GitHub antes de enviar:** execute `git fetch origin` e `git pull --rebase origin main` (ou merge limpo), preservando integralmente o trabalho de outros colaboradores.
+5. **Versionar e enviar automaticamente:** execute `git add` apenas dos arquivos pertinentes, `git commit` com mensagem clara, descritiva e em português, e `git push origin main`.
+6. **Segurança e privacidade rigorosas (repositório público):** **NUNCA** envie senhas, tokens, credenciais, arquivos `.env`, `credenciais.json`, `service_account.json`, `config_painel.json`, `config/settings.json`, IDs reais de planilhas Google, e-mails pessoais/internos, dados pessoais de pacientes, logs (`logs/`, `ultimo_log.txt`), anexos (`anexos_temp/`), prints (`erro_*.png`), auditorias (`auditoria_anexos.json`), PDFs de notas (`notas_pdf/`) ou executáveis (`.exe`). Respeite sempre as autorizações de compartilhamento do ambiente de trabalho.
+7. **Preservação do histórico:** **NUNCA** utilize `git push --force` / `--force-with-lease`, nunca apague históricos e nunca sobrescreva alterações de terceiros.
+8. **Confirmar sincronização:** verifique se o envio foi concluído com sucesso e se o GitHub está atualizado com o último commit.
+9. **Resolução de erros:** caso ocorra algum erro, tente resolvê-lo automaticamente. Se precisar de intervenção do usuário, explique passo a passo em linguagem simples e sem termos técnicos desnecessários.
+10. **Resumo final padronizado:** ao concluir cada tarefa, apresente o resumo abaixo, marcando como concluídas (`✅`) **somente** as etapas realmente executadas com sucesso:
+
+```markdown
+✅ Alterações realizadas
+✅ Testes executados
+✅ Documentação atualizada
+✅ Commit realizado
+✅ Push realizado
+✅ GitHub sincronizado
+🔗 Link do último commit
+```
+
+---
+
+## 2. Idioma e Comunicação
+- Toda comunicação com o usuário, documentação, mensagens de commit e interfaces devem estar em **português do Brasil (`pt-BR`)**, em linguagem clara e acessível.
+
+---
+
+## 3. Estrutura do Repositório
 
 ```text
 robo-rie-pmf/
-├── README.md                              # Visão geral do ecossistema
-├── AGENTS.md                              # Este guia de continuidade
-├── CONTRIBUTING.md                        # Regras de contribuição e segurança
+├── README.md                              # Apresentação geral do ecossistema
+├── CHANGELOG.md                           # Histórico geral de alterações com datas
+├── DOCUMENTACAO.md                        # Documentação técnica consolidada
+├── INSTALACAO.md                          # Guia geral de instalação e configuração
+├── PROGRESSO.md                           # Estado atual, pendências e continuidade
+├── AGENTS.md                              # Regra permanente e guia para IA/desenvolvedores
+├── CONTRIBUTING.md                        # Guia de contribuição e checklist de segurança
+├── .agents/rules/robo-rie-pmf.md          # Regra nativa persistente do Antigravity
 ├── .gitignore                             # Proteção global contra vazamento de segredos/dados
 ├── docs/
 │   ├── ARQUITETURA_E_CONTINUIDADE.md      # Arquitetura detalhada e roadmap
 │   └── tabela_de_mapeamento.xlsx          # Mapeamento dos campos do formulário Go.Data
 ├── RoboGoData_PlanilhaAntiga/             # Suite RIE 2026 (4 etapas + Painel GUI Tkinter)
-│   ├── painel_crie.py                     # Interface gráfica principal em 4 etapas
-│   ├── triagem_planilha.py                # Etapa 1: Triagem clínica, anexos/OCR e codificação incremental
-│   ├── teste_pessoal.py                   # Etapa 2: Digitação de aprovados no Go.Data (Playwright)
-│   ├── conferir_avaliacoes_godata.py      # Etapa 3: Leitura de avaliações via API Go.Data -> CODIFICADO + acompanhamento
-│   ├── atualizar_planilha_oficial_2026.py # Etapa 4: Sincronização com planilha oficial 2026
-│   ├── env_loader.py                      # Carregador leve de variáveis .env (stdlib)
-│   ├── godata_listas_cache.json           # Cache público de salas de vacina, 68 indicações e vacinas do Go.Data
-│   ├── Documentos_Instrucao_RIE/          # Guias oficiais (Word/PDF) e Notas Técnicas
-│   ├── requirements.txt
-│   ├── .env.example
-│   └── README.md
-├── RoboGoData/                            # Automação Go.Data voltada para a planilha nova (RIE 2027)
-│   ├── teste_pessoal.py                   # Robô principal de digitação (Playwright + Drive)
-│   ├── env_loader.py                      # Carregador leve de variáveis .env
-│   ├── requirements.txt
-│   ├── .env.example
-│   └── README.md
-├── RoboTirarnotaRIE/                      # App desktop Windows (CustomTkinter) — Etapa Final SIES + E-mail
-│   ├── main.py                            # Ponto de entrada
-│   ├── src/                               # Módulos desacoplados (UI, SIES bot, Sheets, E-mail, D2, Config, Histórico)
-│   ├── tests/test_core.py                 # Testes unitários das regras de negócio
-│   ├── data/sies_catalogo.json            # Catálogo de unidades solicitantes e insumos do SIES
-│   ├── docs/sies_fluxo.md                 # Mapeamento completo das telas/endpoints ASP do SIES
-│   ├── requirements.txt
-│   ├── .env.example
-│   └── README.md
-└── RoboEvolucaoCelk/                      # Projeto futuro: automação de evolução no Celk Saúde
-    ├── .env.example
-    └── README.md
+├── RoboGoData/                            # Automação Go.Data — Planilha Nova (RIE 2027)
+├── RoboTirarnotaRIE/                      # App desktop Windows — Etapa Final SIES + D2 + E-mail
+└── RoboEvolucaoCelk/                      # Projeto futuro — Evolução no Celk Saúde
 ```
 
----
-
-## 3. Regras de Segurança Obrigatórias (Repositório Público)
-1. **NUNCA** inserir senhas, e-mails pessoais/internos, tokens, API keys, IDs reais de planilhas Google ou caminhos de rede interna (`\\172...`, `Z:\...`) diretamente no código-fonte.
-2. Todas as credenciais e identificadores devem ser lidos de:
-   - Variáveis de ambiente / arquivo `.env` local (usando `env_loader.carregar_env()`), ou
-   - Arquivos de configuração locais listados no `.gitignore` (`credenciais.json`, `config_painel.json`, `config/settings.json`).
-3. **NUNCA** versionar dados de pacientes: logs (`logs/`, `ultimo_log.txt`), anexos (`anexos_temp/`), prints (`erro_*.png`), auditorias (`auditoria_anexos.json`), PDFs de notas (`notas_pdf/`) ou nomes reais em testes unitários.
+Cada pasta de projeto também mantém seu conjunto próprio de `README.md`, `CHANGELOG.md`, `DOCUMENTACAO.md`, `INSTALACAO.md`, `PROGRESSO.md` e `.env.example`.
 
 ---
 
@@ -81,11 +87,11 @@ robo-rie-pmf/
 - Processa pacientes com `EVOLUÍDO = TRUE`, status preenchido e `Nº da NOTA` vazio, agrupados por Centro de Saúde.
 - Soma automaticamente doses `D2` importadas do Celk Saúde (`.xlsx` ou `.csv`) às vacinas `Autorizada` que exigem nota no SIES (`Hep A`, `HIB`, `Hexa`, `Mpox`, `Covid`, configuráveis).
 - Quando nenhuma vacina do CS exige nota no SIES, pula o SIES, envia e-mail sem número de nota e grava `X` na planilha.
-- **SIES (boletonfm.asp):** nunca clicar no botão *Visualizar* dentro de `sucesso_nfm.asp` (causa erro `ORA-00936`); abrir sempre `mostra_nfm.asp?cd_nfm={cd_nfm}` e então abrir `boletonfm.asp`.
+- **SIES (`boletonfm.asp`):** nunca clicar no botão *Visualizar* dentro de `sucesso_nfm.asp` (causa erro `ORA-00936`); abrir sempre `mostra_nfm.asp?cd_nfm={cd_nfm}` e então abrir `boletonfm.asp`.
 
 ---
 
-## 5. Comandos de Validação Obrigatórios Antes de Qualquer Commit
+## 5. Comandos Padrão de Validação
 
 ```powershell
 # 1. Validar sintaxe de TODOS os arquivos Python do repositório
@@ -94,6 +100,6 @@ python -m compileall -q RoboGoData_PlanilhaAntiga RoboGoData RoboTirarnotaRIE
 # 2. Rodar testes unitários do RoboTirarnotaRIE
 python -m unittest discover -s RoboTirarnotaRIE/tests -v
 
-# 3. Testar triagem em modo simulação (requer .env e credenciais.json locais)
+# 3. Simular triagem (quando houver .env e credenciais.json locais)
 python RoboGoData_PlanilhaAntiga/triagem_planilha.py --dry-run
 ```
