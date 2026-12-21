@@ -35,3 +35,4 @@ playwright install chromium
 - **Reprocessar aprazamento de um paciente específico:** `python conferir_avaliacoes_godata.py --reprocessar-paciente "NOME DO PACIENTE"`
 - **Planilha oficial 2026:** `python atualizar_planilha_oficial_2026.py`
 - **Gerar executável `.exe` (opcional):** execute `gerar_exe.bat` (compila em pasta temporária local com todos os módulos do Painel CRIE e atualiza `PainelCRIE_GoData.exe`).
+- **Criar atalho na Área de Trabalho (para qualquer usuário da equipe):** execute `Criar_Atalho_PainelCRIE.bat` uma única vez a partir da pasta compartilhada onde está `PainelCRIE_GoData.exe`. Sempre que o executável for atualizado no servidor, o atalho abrirá automaticamente a versão mais recente sem precisar reinstalar.

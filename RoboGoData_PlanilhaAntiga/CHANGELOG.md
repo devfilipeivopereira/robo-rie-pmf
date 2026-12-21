@@ -2,6 +2,10 @@
 
 ---
 
+## [2026-12-21] — Instalador de Atalho na Área de Trabalho (`Criar_Atalho_PainelCRIE.bat`)
+### Adicionado
+- Script `Criar_Atalho_PainelCRIE.bat` para que qualquer pessoa da equipe crie com um clique o atalho `Painel CRIE - Go.Data` na própria Área de Trabalho apontando para o executável no servidor (sem precisar reinstalar quando as regras forem atualizadas).
+
 ## [2026-12-21] — Script de Build e Recompilação do `PainelCRIE_GoData.exe`
 ### Adicionado
 - Script `gerar_exe.bat` para recompilar o executável `PainelCRIE_GoData.exe` com todos os módulos atualizados (triagem, digitação, conferência Go.Data e planilha oficial), mantendo o `.exe` fora do controle de versão (`.gitignore`).

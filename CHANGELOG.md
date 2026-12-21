@@ -4,6 +4,10 @@ Todas as mudanças relevantes nos projetos deste repositório são registradas n
 
 ---
 
+## [2026-12-21] — Instalador de Atalho na Área de Trabalho (`Criar_Atalho_PainelCRIE.bat`)
+### Adicionado
+- **`RoboGoData_PlanilhaAntiga/Criar_Atalho_PainelCRIE.bat`:** cria automaticamente o atalho `Painel CRIE - Go.Data` na Área de Trabalho de qualquer operador, apontando dinamicamente para a pasta compartilhada onde o executável reside.
+
 ## [2026-12-21] — Script de Build do `PainelCRIE_GoData.exe`
 ### Adicionado
 - **`RoboGoData_PlanilhaAntiga/gerar_exe.bat`:** script automatizado para compilar `PainelCRIE_GoData.exe` via PyInstaller incluindo todas as novas regras de triagem e conferência (mantendo o `.exe` fora do Git).
