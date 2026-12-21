@@ -1,6 +1,5 @@
 @echo off
 setlocal
-chcp 65001 >nul
 echo ============================================================
 echo   Gerando executavel atualizado: PainelCRIE_GoData.exe
 echo ============================================================

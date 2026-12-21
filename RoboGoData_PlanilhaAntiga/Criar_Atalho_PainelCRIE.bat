@@ -1,8 +1,7 @@
 @echo off
 setlocal
-chcp 65001 >nul
 echo ============================================================
-echo   Instalador de Atalho — Painel CRIE - Go.Data
+echo   Instalador de Atalho - Painel CRIE - Go.Data
 echo ============================================================
 echo.
 
