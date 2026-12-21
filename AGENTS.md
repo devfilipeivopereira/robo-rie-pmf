@@ -84,6 +84,7 @@ Cada pasta de projeto também mantém seu conjunto próprio de `README.md`, `CHA
   - **Asma (`CID J45`):** só codificar na categoria `(3)` se constar explicitamente `moderada` ou `grave`.
   - **Categoria `(59)` (crianças 5–11 anos — COVID-19):** aceita caderneta + prescrição OU duas cadernetas de vacina.
   - **HIV + MPOX:** manter na categoria `(2)` (não usar categoria `(68)` neste momento).
+  - **Vacinas omitidas na codificação:** não listar `Vacina hepatite B recombinante (HB)` nem `Vacina sarampo, caxumba e rubéola (tríplice viral)` na coluna `Imunobiológicos solicitados` ao codificar.
   - **Duplicatas:** comparar `Nome + Nome da mãe` ou `Nome + Data de nascimento` apenas contra pedidos **ativos** (`AGUARDANDO ANÁLISE`, `Aprazado` ou sem classificação); pedidos anteriores `Pendente de informações`, `Negado` ou `Duplicado/mesclado` passam livremente para permitir redigitação.
 
 ### 4.2 `RoboTirarnotaRIE` (Emissão SIES + D2 + E-mail)

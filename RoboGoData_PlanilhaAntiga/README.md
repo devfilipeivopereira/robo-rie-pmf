@@ -19,6 +19,7 @@ O projeto resolve o processamento diário de requisições de vacinas especiais 
      - Validação de CRM (aceita parcialmente legível; bloqueia se ausente) e COREN (permitido exclusivamente para PrEP — categoria 60);
      - **Vacina solicitada obrigatória na prescrição médica:** exige que toda vacina solicitada conste descrita na prescrição (ou bloqueia se ausente/ilegível ao OCR; exceções únicas: PrEP cat. 60 e COVID 5–11 anos cat. 59 com duas cadernetas);
      - **RN prematuro solicitando Hexa acelular:** exige descrição de **idade gestacional (IG) E peso ao nascimento** na prescrição médica, atendendo a **`< 33 semanas` (até 32 semanas e 6 dias)** OU **`< 1500 gramas`** ao nascimento;
+     - **Vacinas omitidas na codificação:** não lista `Vacina hepatite B recombinante (HB)` nem `Vacina sarampo, caxumba e rubéola (tríplice viral)` na coluna `Imunobiológicos solicitados` ao codificar;
      - Regra da Pneumo 20 (`VPC20`): bloqueia se constarem `>= 2` doses de Pneumo 23 (`VPP23`) ou paciente com idade `>= 85` anos solicitando apenas `VPC20`;
      - Regra de Asma (`CID J45`): exige descrição explícita de `moderada` ou `grave`;
      - Exceção da categoria `(59)` (crianças 5–11 anos — COVID-19): aceita duas cadernetas ou caderneta + prescrição;

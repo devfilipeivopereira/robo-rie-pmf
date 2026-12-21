@@ -4,6 +4,10 @@ Todas as mudanças relevantes nos projetos deste repositório são registradas n
 
 ---
 
+## [2026-12-21] — Exclusão de Hepatite B e Tríplice Viral na Codificação
+### Alterado
+- **`RoboGoData_PlanilhaAntiga/triagem_planilha.py`:** `Vacina hepatite B recombinante (HB)` e `Vacina sarampo, caxumba e rubéola (tríplice viral)` não são mais listadas na coluna `Imunobiológicos solicitados` durante a codificação.
+
 ## [2026-12-21] — Regras de Triagem (Prescrição/Prematuridade) e Proteção na Conferência Go.Data
 ### Alterado
 - **`RoboGoData_PlanilhaAntiga/triagem_planilha.py`:** reforçadas as regras obrigatórias de vacina descrita na prescrição médica (incluindo bloqueio quando ilegível ao OCR) e de RN prematuro solicitando Hexa (`IG` e `peso` obrigatórios na prescrição; `< 33` semanas [até 32s6d] ou `< 1500g`), ampliando formatos de IG/peso aceitos e corrigindo a prioridade de identificação de `Hexa acelular` antes de `HB`.

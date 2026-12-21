@@ -678,18 +678,28 @@ def classificar_texto_indicacao(
     return None, "PENDENCIA", f"[Indicação] '{texto_indicacao}' sem mapeamento automático seguro no Go.Data"
 
 
+# Vacinas que NÃO devem ser listadas na coluna 'Imunobiológicos solicitados' na codificação
+VACINAS_NAO_CODIFICAR_NORM = {
+    normalizar_texto("Vacina hepatite B recombinante (HB)"),
+    normalizar_texto("Vacina sarampo, caxumba e rubéola (tríplice viral)"),
+}
+
+
 def mapear_imunobiologicos(
     imuno_orig: str, ind_nums: list[int], imunos_by_num: dict[int, list[str]]
 ) -> tuple[str, list[str], list[str]]:
     """
     Retorna (texto_vacinas_codificado, pendencias_vacinas, atencoes_vacinas).
-    Trava rígida: somente vacinas existentes na lista suspensa da indicação permanecem.
+    Trava rígida: somente vacinas existentes na lista suspensa da indicação permanecem,
+    excluindo sempre as vacinas listadas em VACINAS_NAO_CODIFICAR_NORM.
     """
     pendencias: list[str] = []
     atencoes: list[str] = []
     opcoes_validas: list[str] = []
     for n in ind_nums:
         for opt in imunos_by_num.get(n, []):
+            if normalizar_texto(opt) in VACINAS_NAO_CODIFICAR_NORM:
+                continue
             if opt not in opcoes_validas:
                 opcoes_validas.append(opt)
 
@@ -734,8 +744,7 @@ def mapear_imunobiologicos(
             opt = achar_opcao(["hepatite a"])
             add_unico(opt) if opt else nao_listados.append(item)
         elif "hepatite b" in itn or itn == "hb":
-            opt = achar_opcao(["hepatite b"])
-            add_unico(opt) if opt else nao_listados.append(item)
+            nao_listados.append(f"{item} (não listar na codificação)")
         elif "hemophilus" in itn or "haemophilus" in itn or "hib" in itn:
             opt = achar_opcao(["haemophilus", "(hib)"])
             add_unico(opt) if opt else nao_listados.append(item)
@@ -774,15 +783,18 @@ def mapear_imunobiologicos(
         elif "covid" in itn:
             opt = achar_opcao(["covid"])
             add_unico(opt) if opt else nao_listados.append(item)
-        elif itn == "vtv" or "triplice viral" in itn:
-            opt = achar_opcao(["triplice viral"])
-            add_unico(opt) if opt else nao_listados.append(item)
+        elif itn == "vtv" or "triplice viral" in itn or "sarampo" in itn:
+            nao_listados.append(f"{item} (não listar na codificação)")
         else:
             nao_listados.append(item)
 
     # Trava rígida: garante apenas vacinas presentes exatamente na(s) lista(s) suspensa(s)
+    # e nunca lista as vacinas bloqueadas na codificação (HB e Tríplice Viral)
     permitidas_set = set(opcoes_validas)
-    escolhidos = [v for v in escolhidos if v in permitidas_set]
+    escolhidos = [
+        v for v in escolhidos
+        if v in permitidas_set and normalizar_texto(v) not in VACINAS_NAO_CODIFICAR_NORM
+    ]
 
     if nao_listados and not escolhidos:
         pendencias.append("[Vacinas] Nenhuma vacina solicitada existe na lista suspensa desta indicação: " + ", ".join(nao_listados))

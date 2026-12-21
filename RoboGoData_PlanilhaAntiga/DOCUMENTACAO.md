@@ -24,7 +24,8 @@
   - Hepatite A: não exige exame anti-HAV.
   - Pneumo 20 (`VPC20`): bloqueia se `pneumo23_doses >= 2` na caderneta OU se paciente tiver idade `>= 85` anos pedindo apenas `VPC20`.
   - Asma (`CID J45`): exige menção explícita a `moderada` ou `grave`.
-  - HIV + MPOX: manter na categoria `(2)` (não usar categoria `(68)` neste momento).
+  - **HIV + MPOX:** manter na categoria `(2)` (não usar categoria `(68)` neste momento).
+  - **Vacinas omitidas na codificação (`VACINAS_NAO_CODIFICAR_NORM`):** `Vacina hepatite B recombinante (HB)` e `Vacina sarampo, caxumba e rubéola (tríplice viral)` nunca são listadas na coluna `Imunobiológicos solicitados` da aba `CODIFICADO`.
 - **Duplicatas:** compara `Nome + Nome da mãe` ou `Nome + Data de nascimento` apenas contra casos ativos (`AGUARDANDO ANÁLISE`, `Aprazado` ou sem classificação), permitindo redigitação livre de `Pendente de informações` e `Negado`.
 - **Modo incremental:** nunca limpa linhas já marcadas com `Codificado` em `STATUS TRIAGEM` (coluna T da `ORIGINAL`).
 

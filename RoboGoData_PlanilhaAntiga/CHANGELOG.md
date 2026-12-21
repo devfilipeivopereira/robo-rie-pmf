@@ -2,6 +2,10 @@
 
 ---
 
+## [2026-12-21] — Exclusão de Hepatite B e Tríplice Viral na Codificação
+### Alterado
+- Em `triagem_planilha.py`: `mapear_imunobiologicos` deixou de listar `Vacina hepatite B recombinante (HB)` e `Vacina sarampo, caxumba e rubéola (tríplice viral)` na coluna `Imunobiológicos solicitados` no momento da codificação (mantendo as demais vacinas válidas sem alerta e bloqueando como `PENDÊNCIA` se forem as únicas vacinas pedidas).
+
 ## [2026-12-21] — Regras de Prescrição/Prematuridade e Proteção na Conferência Go.Data
 ### Adicionado
 - Em `triagem_planilha.py`: reforço da regra obrigatória de descrição da(s) vacina(s) solicitada(s) na prescrição médica (agora também bloqueando prescrições ilegíveis ao OCR fora das exceções de PrEP cat. 60 e COVID cat. 59 com 2 cadernetas).
