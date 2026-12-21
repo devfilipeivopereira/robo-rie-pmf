@@ -4,6 +4,10 @@ Todas as mudanças relevantes nos projetos deste repositório são registradas n
 
 ---
 
+## [2026-12-21] — Script de Build do `PainelCRIE_GoData.exe`
+### Adicionado
+- **`RoboGoData_PlanilhaAntiga/gerar_exe.bat`:** script automatizado para compilar `PainelCRIE_GoData.exe` via PyInstaller incluindo todas as novas regras de triagem e conferência (mantendo o `.exe` fora do Git).
+
 ## [2026-12-21] — Exclusão de Hepatite B e Tríplice Viral na Codificação
 ### Alterado
 - **`RoboGoData_PlanilhaAntiga/triagem_planilha.py`:** `Vacina hepatite B recombinante (HB)` e `Vacina sarampo, caxumba e rubéola (tríplice viral)` não são mais listadas na coluna `Imunobiológicos solicitados` durante a codificação.

@@ -34,7 +34,4 @@ playwright install chromium
 - **Conferência em modo simulação:** `python conferir_avaliacoes_godata.py --dry-run`
 - **Reprocessar aprazamento de um paciente específico:** `python conferir_avaliacoes_godata.py --reprocessar-paciente "NOME DO PACIENTE"`
 - **Planilha oficial 2026:** `python atualizar_planilha_oficial_2026.py`
-- **Gerar executável `.exe` (opcional):**
-  ```powershell
-  pyinstaller --noconfirm --onefile --windowed --name PainelCRIE_GoData painel_crie.py
-  ```
+- **Gerar executável `.exe` (opcional):** execute `gerar_exe.bat` (compila em pasta temporária local com todos os módulos do Painel CRIE e atualiza `PainelCRIE_GoData.exe`).

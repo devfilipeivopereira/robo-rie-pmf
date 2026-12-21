@@ -2,6 +2,10 @@
 
 ---
 
+## [2026-12-21] — Script de Build e Recompilação do `PainelCRIE_GoData.exe`
+### Adicionado
+- Script `gerar_exe.bat` para recompilar o executável `PainelCRIE_GoData.exe` com todos os módulos atualizados (triagem, digitação, conferência Go.Data e planilha oficial), mantendo o `.exe` fora do controle de versão (`.gitignore`).
+
 ## [2026-12-21] — Exclusão de Hepatite B e Tríplice Viral na Codificação
 ### Alterado
 - Em `triagem_planilha.py`: `mapear_imunobiologicos` deixou de listar `Vacina hepatite B recombinante (HB)` e `Vacina sarampo, caxumba e rubéola (tríplice viral)` na coluna `Imunobiológicos solicitados` no momento da codificação (mantendo as demais vacinas válidas sem alerta e bloqueando como `PENDÊNCIA` se forem as únicas vacinas pedidas).
