@@ -1,0 +1,76 @@
+# =============================================================================
+# .gitignore — Repositório robo-rie-pmf
+# Proteção contra versionamento de credenciais, dados pessoais e artefatos locais
+# =============================================================================
+
+# --- Credenciais, tokens e segredos (NUNCA versionar) ---
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+credenciais.json
+**/credenciais.json
+*service_account*.json
+credentials/
+**/credentials/
+config_painel.json
+**/config_painel.json
+config/settings.json
+**/config/settings.json
+*.pem
+*.key
+*.p12
+
+# --- Dados de pacientes, anexos, auditorias e logs de execução (NUNCA versionar) ---
+anexos_temp/
+**/anexos_temp/
+logs/
+**/logs/
+*.log
+ultimo_log.txt
+**/ultimo_log.txt
+auditoria_anexos.json
+**/auditoria_anexos.json
+linhas_processadas.json
+**/linhas_processadas.json
+notas_pdf/
+**/notas_pdf/
+previews/
+**/previews/
+erro_*.png
+**/erro_*.png
+diagnostico_*.png
+**/diagnostico_*.png
+*Requisição de imunobiológico especial*.html
+
+# --- Python, ambientes virtuais e builds ---
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+**/.venv/
+venv/
+**/venv/
+env/
+build/
+**/build/
+dist/
+**/dist/
+*.spec
+*.exe
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Sistema Operacional e Editores ---
+Thumbs.db
+**/Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.tmp
+*.bak

@@ -1,0 +1,11 @@
+.env
+credenciais.json
+anexos_temp/
+logs/
+ultimo_log.txt
+linhas_processadas.json
+erro_*.png
+diagnostico_*.png
+__pycache__/
+.venv/
+Thumbs.db

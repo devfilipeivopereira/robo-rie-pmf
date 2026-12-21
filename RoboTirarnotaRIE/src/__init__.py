@@ -1,0 +1,1 @@
+"""RoboTirarnotaRIE - Pacote principal."""

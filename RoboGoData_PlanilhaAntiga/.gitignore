@@ -1,0 +1,13 @@
+.env
+credenciais.json
+config_painel.json
+anexos_temp/
+logs/
+ultimo_log.txt
+auditoria_anexos.json
+linhas_processadas.json
+erro_*.png
+*.exe
+__pycache__/
+.venv/
+Thumbs.db

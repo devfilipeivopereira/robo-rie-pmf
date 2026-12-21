@@ -1,0 +1,21 @@
+# Credenciais e configurações locais (NUNCA versionar)
+config/settings.json
+credentials/
+*.env
+.env
+!.env.example
+
+# Dados gerados em execução (podem conter nomes de pacientes)
+logs/
+notas_pdf/
+previews/
+
+# Python / build
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.spec
+.pytest_cache/

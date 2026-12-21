@@ -1,0 +1,1162 @@
+{
+  "unidades_florianopolis": [
+    "6359981-CS CENTRO",
+    "2692503-CS CANTO DA LAGOA",
+    "0019852-CS MORRO DAS PEDRAS",
+    "2692090-CS RATONES",
+    "2692139-CS SANTO ANTÔNIO DE LISBOA",
+    "0019275-CS AGRONÔMICA",
+    "0019739-CS PRAINHA",
+    "2692546-CS ITACORUBI",
+    "0019496-CS SACO DOS LIMÕES",
+    "2692147-CS VARGEM GRANDE",
+    "2692155-CS VARGEM PEQUENA",
+    "2692120-CS SACO GRANDE",
+    "2692562-CS JURERÊ",
+    "2692082-CS PONTA DAS CANAS",
+    "2692481-CS CACHOEIRA DO BOM JESUS",
+    "6477267-CS SANTINHO",
+    "2692538-CS INGLESES",
+    "2692112-CS RIO VERMELHO",
+    "2692554-CS JOAO PAULO",
+    "0019577-CS RIBEIRÃO DA ILHA",
+    "0019747-CS CAIEIRA DA BARRA DO SUL",
+    "0019763-CS ALTO RIBEIRÃO",
+    "0019585-CS CARIANOS",
+    "0019658-CS TAPERA",
+    "0019771-CS ARMAÇÃO",
+    "0019348-CS FAZENDA DO RIO TAVARES",
+    "0019615-CS CAMPECHE",
+    "2997460-CS CAPIVARI",
+    "0019666-CS PANTANO DO SUL",
+    "2692104-CS RIO TAVARES",
+    "2692570-CS LAGOA DA CONCEIÇÃO",
+    "2692473-CS BARRA DA LAGOA",
+    "0019364-CS COSTEIRA DO PIRAJUBAÉ",
+    "2622726-CS CANASVIEIRAS",
+    "3186717-CS TRINDADE",
+    "0020087-CS CÓRREGO GRANDE",
+    "0019690-CS PANTANAL",
+    "0019399-CS VILA APARECIDA",
+    "0020036-CS MONTE SERRAT",
+    "4126416-ESPACO IMUNIZA FLORIPA",
+    "0019518-CS SAPE",
+    "0019712-CS JARDIM ATLANTICO",
+    "0019801-CS MONTE CRISTO",
+    "0020028-CS COLONINHA",
+    "0019453-CS BALNEARIO",
+    "0019488-CS CAPOEIRAS",
+    "0019542-CS ABRAAO",
+    "2692511-CS ESTREITO",
+    "6935257-CS COQUEIROS",
+    "0019550-CS NOVO CONTINENTE",
+    "9947167-CRIE CENTRO DE REFERENCIA PARA IMUNOBIOLOGICOS ESPECIAIS"
+  ],
+  "indicacoes_mapa": [
+    {
+      "value": "1",
+      "label": "(1) ACIDENTE COM MATERIAL BIOLÓGICO POSITIVO OU FORTEMENTE SUSPEITO DE INFECÇÃO POR VHB",
+      "subquestions": [
+        {
+          "var": "(1)imunobiologicos",
+          "text": "(1) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hepatite B recombinante (HB)",
+            "Imunoglobulina humana anti-hepatite B (IGHAHB)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "2",
+      "label": "(2) Adultos vivendo com HIV/aids",
+      "subquestions": [
+        {
+          "var": "(2)imunobiologicos",
+          "text": "(2) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina hepatite A (HA)",
+            "Vacina sarampo, caxumba e rubéola (tríplice viral)",
+            "Vacina varicela (VZ)",
+            "Vacina meningocócica ACWY conjugada (MenACWY)",
+            "Vacina influenza inativada (INF3)",
+            "Vacina Haemophilus influenzae tipo b (Hib)",
+            "Vacina HPV4 (6, 11, 16 e 18)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "3",
+      "label": "(3) ASMA PERSISTENTE MODERADA OU GRAVE",
+      "subquestions": [
+        {
+          "var": "(3)imunobiologicos",
+          "text": "(3) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina Haemophilus influenzae tipo b (Hib)",
+            "Vacina influenza inativada (INF3)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "4",
+      "label": "(4) ASPLENIA ANATÔMICA OU FUNCIONAL e doenças relacionadas (Anemia Falciforme, Talassemia Maior)",
+      "subquestions": [
+        {
+          "var": "(4) imunobiológicos",
+          "text": "(4) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina hepatite A (HA)",
+            "Vacina sarampo, caxumba e rubéola (tríplice viral)",
+            "Vacina varicela (VZ)",
+            "Vacina Haemophilus influenzae tipo b conjugada (Hib)",
+            "Vacina meningocócica ACWY conjugada (MenACWY)",
+            "Vacina meningocócica C conjugada (MenC)",
+            "Vacina influenza inativada (INF3)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "5",
+      "label": "(5) CANDIDATOS A TRANSPLANTE DE ÓRGÃOS SÓLIDO cadastrados em programas de transplantes Preferencialmente, deve ser completado os esquemas até 15 dias antes do transplante",
+      "subquestions": [
+        {
+          "var": " (5)imunobiológicos",
+          "text": " (5) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina Haemophilus influenzae tipo b conjugada (Hib)",
+            "Vacina hepatite A (HA)",
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina HPV4 (6, 11, 16 e 18)",
+            "Vacina influenza inativada (INF3)",
+            "Vacina meningocócica ACWY conjugada (MenACWY)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina febre amarela (FA)",
+            "Vacina sarampo, caxumba e rubéola (tríplice viral)",
+            "Vacina varicela (VZ)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "6",
+      "label": "(6) CARDIOPATIAS CRÔNICAS (Cardíaca isquêmica, Insuficiência cardíaca, Hipertensão arterial crônica com comorbidade)",
+      "subquestions": [
+        {
+          "var": "(6)imunobiológicos",
+          "text": "(6) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina influenza inativada (INF3)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "7",
+      "label": "(7) CARDIOPATIAS CRÔNICAS em <2 anos de idade, se risco de descompensação em vigência de febre",
+      "subquestions": [
+        {
+          "var": "(7)imunobiológicos",
+          "text": "(7) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina Hexa acelular (DTPa/Hib/ HB/VIP)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular (DTPa)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "8",
+      "label": "(8) COAGULOPATIAS (hemofilias, púrpuras, trombofilias, doença de Von Willebrand, distúrbios plaquetários)",
+      "subquestions": [
+        {
+          "var": "(8)imunobiológicos",
+          "text": "(8) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina Haemophilus influenzae tipo b conjugada (Hib)",
+            "Vacina hepatite A (HA)",
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina influenza inativada (INF3)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "9",
+      "label": "(9) COMUNICANTES DOMICILIARES DE IMUNODEPRIMIDOS",
+      "subquestions": [
+        {
+          "var": "(9)imunobiológicos",
+          "text": "(9) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina influenza inativada (INF3)",
+            "Vacina poliomielite inativada (VIP)",
+            "Vacina sarampo, caxumba e rubéola (tríplice viral)",
+            "Vacina varicela (VZ)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "10",
+      "label": "(10) COMUNICANTES SEXUAIS DE CASO AGUDO DE HEPATITE B",
+      "subquestions": [
+        {
+          "var": "(10)imunobiológicos",
+          "text": "(10) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hepatite B recombinante (HB)",
+            "Imunoglobulina humana anti-hepatite B (IGHAHB)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "11",
+      "label": "(11) CONTATO HOSPITALAR COM VARICELA, suscetível a doença",
+      "subquestions": [
+        {
+          "var": "(11)imunobiológicos",
+          "text": "(11) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina varicela (VZ)",
+            "Imunoglobulina humana antivaricela-zóster (IGHAVZ)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "12",
+      "label": "(12) CONVÍVIO COM PORTADOR DE HEPATITE B",
+      "subquestions": [
+        {
+          "var": "(12)imunobiológicos",
+          "text": "(12) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hepatite B recombinante (HB)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "13",
+      "label": "(13) Criança exposta ao HIV/aids (até 18 meses)",
+      "subquestions": [
+        {
+          "var": "(13)imunobiológicos",
+          "text": "(13) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina meningocócica ACWY conjugada (MenACWY)",
+            "Vacina varicela (VZ)",
+            "Vacina hepatite A (HA)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "14",
+      "label": "(14) CRIANÇAS E ADOLESCENTES <19 ANOS com HIV/AIDS",
+      "subquestions": [
+        {
+          "var": "(14)imunobiológicos",
+          "text": "(14) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina Haemophilus influenzae tipo b (Hib)",
+            "Vacina meningocócica ACWY conjugada (MenACWY)",
+            "Vacina hepatite A (HA)",
+            "Vacina HPV4 (6, 11, 16 e 18)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "15",
+      "label": "(15) DERMATOPATIAS CRÔNICAS GRAVES (ictiose, epidermólise bolhosa, psoríase, dermatite atópica grave)",
+      "subquestions": [
+        {
+          "var": "(15)imunobiológicos",
+          "text": "(15) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina varicela (VZ)",
+            "Vacina influenza inativada (INF3)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "16",
+      "label": "(16) DIABETES MELLITUS",
+      "subquestions": [
+        {
+          "var": "(16)imunobiológicos",
+          "text": "(16) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina Haemophilus influenzae tipo b (Hib)",
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina influenza inativada (INF3)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "17",
+      "label": "(17) DOADORES de MEDULA ÓSSEA cadastrados em programas de transplantes, preferencialmente completar esquema até 15 dias antes do transplante.",
+      "subquestions": [
+        {
+          "var": "(17)imunobiologicos",
+          "text": "(17) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina adsorvida difteria, tétano e pertussis (DTP)",
+            "Vacina adsorvida difteria e tétano infantil (DT)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular (DTPa)",
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)",
+            "Vacina poliomielite 1, 2, 3 inativada (VIP)",
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina sarampo, caxumba e rubéola (tríplice viral)",
+            "Vacina varicela (VZ)",
+            "Vacina Haemophilus influenzae tipo b conjugada (Hib)",
+            "Vacina influenza inativada (INF3)",
+            "Vacina hepatite A (HA)",
+            "Vacina meningocócica ACWY conjugada (MenACWY)",
+            "Vacina HPV4 (6, 11, 16 e 18)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "18",
+      "label": "(18) Doadores de ÓRGÃOS SÓLIDOS cadastrados em programas de transplantes, preferencialmente completar esquema até 15 dias antes do TRANSPLANTE ",
+      "subquestions": [
+        {
+          "var": "(18)imunobiológicos",
+          "text": "(18) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina adsorvida difteria, tétano e pertussis (DTP)",
+            "Vacina adsorvida difteria e tétano infantil (DT)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular (DTPa)",
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)",
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina Haemophilus influenzae tipo b conjugada (Hib)",
+            "Vacina sarampo, caxumba e rubéola (tríplice viral)",
+            "Vacina varicela (VZ)",
+            "Vacina hepatite A (HA)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "19",
+      "label": "(19) DOADORES DE SANGUE",
+      "subquestions": [
+        {
+          "var": "(19)imunobiológicos",
+          "text": "(19) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hepatite B recombinante (HB)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "20",
+      "label": "(20) DOENÇA CONVULSIVA CRÔNICA OU NEUROLÓGICA INCAPACITANTE (se < 7 anos substituição de esquema da Rotina)",
+      "subquestions": [
+        {
+          "var": "(20)imunobiológicos",
+          "text": "(20) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular (DTPa)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "21",
+      "label": "(21) DOENÇA DE DEPÓSITO (Gaucher, Nieman-Pick, mucopolissacaridoses tipo I e II, glicogenoses)",
+      "subquestions": [
+        {
+          "var": "(21)imunobiológicos",
+          "text": "(21) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina meningocócica C conjugada (MenC)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina hepatite A (HA)",
+            "Vacina influenza inativada (INF3)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "22",
+      "label": "(22) DOENÇA NEUROLÓGICA CRÔNICA INCAPACITANTE",
+      "subquestions": [
+        {
+          "var": "(22)imunobiológicos",
+          "text": "(22) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina meningocócica C conjugada (MenC)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina influenza inativada (INF3)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "23",
+      "label": "(23) ENCEFALOPATIA QUE TEVE INÍCIO ATÉ 7 dias após dose de Penta/DTP/DTPa ",
+      "subquestions": [
+        {
+          "var": "(23)imunobiológicos",
+          "text": "(23) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina adsorvida difteria e tétano infantil (DT)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "24",
+      "label": "(24) EVENTO ADVERSO ENVOLVENDO QUADRO NEUROLÓGICO (CRISE\nCONVULSIVA E/OU E.H.H) APÓS VACINA PENTAVALENTE",
+      "subquestions": [
+        {
+          "var": "(24)imunobiológicos",
+          "text": "(24) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular (DTPa)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "25",
+      "label": "(25) FIBROSE CISTICA (MUCOVISCIDOSE)",
+      "subquestions": [
+        {
+          "var": "(25)imunobiológicos",
+          "text": "(25) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina hepatite A (HA)",
+            "Vacina influenza inativada (INF3)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "26",
+      "label": "(26) FISTULA LIQUÓRICA E DERIVAÇÃO VENTRÍCULO PERITONIAL ",
+      "subquestions": [
+        {
+          "var": "(26)imunobiológicos",
+          "text": "(26) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina meningocócica C conjugada (MenC)",
+            "Vacina influenza inativada (INF3)",
+            "Vacina Haemophilus influenzae tipo b conjugada (Hib)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "27",
+      "label": "(27) GESTANTE (se suscetível e exposta à varicela ou contato físico prolongado com lesões de herpes zoster) ",
+      "subquestions": [
+        {
+          "var": "(27)imunobiológicos",
+          "text": "(27) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina adsorvida difteria, tétano e pertussis acelular tipo adulto (dTpa)",
+            "Imunoglobulina humana antivaricela-zóster (IGHAVZ)",
+            "Vacina influenza inativada (INF3)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "28",
+      "label": "(28) HEMOGLOBINOPATIAS ",
+      "subquestions": [
+        {
+          "var": "(28)imunobiológicos",
+          "text": "(28) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina meningocócica ACWY conjugada (MenACWY)",
+            " Vacina hepatite A (HA)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina influenza inativada (INF3)",
+            "Vacina Haemophilus influenzae tipo b conjugada (Hib)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "29",
+      "label": "(29) HEPATOPATIAS CRÔNICAS E PORTADORES DE HEPATITE C ",
+      "subquestions": [
+        {
+          "var": "(29)imunobiológicos",
+          "text": "(29) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hepatite A (HA)",
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            " Vacina meningocócica C conjugada (MenC)",
+            "Vacina influenza inativada (INF3)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "30",
+      "label": "(30) HEPATOPATIAS CRÔNICAS E PORTADORES DE HEPATITE B",
+      "subquestions": [
+        {
+          "var": "(30)imunobiológicos",
+          "text": "(30) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hepatite A (HA)",
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina meningocócica C conjugada (MenC)",
+            "Vacina influenza inativada (INF3)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "31",
+      "label": "(31) HOSPITALIZADO, quando houver indicação de dar continuidade à vacinação durante a internação ",
+      "subquestions": [
+        {
+          "var": "(31)imunobiológicos",
+          "text": "(31) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular (DTPa)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "32",
+      "label": "(32) IMPLANTE DE CÓCLEA",
+      "subquestions": [
+        {
+          "var": "(32)imunobiológicos",
+          "text": "(32) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina meningocócica C conjugada (MenC)",
+            "Vacina influenza inativada (INF3)",
+            "Vacina Haemophilus influenzae tipo b conjugada (Hib)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "33",
+      "label": "(33) IMUNODEFICIÊNCIA PRIMÁRIAS OU ERRO INATO DA IMUNIDADE.",
+      "subquestions": [
+        {
+          "var": "(33)imunobiológicos",
+          "text": "(33) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina Haemophilus influenzae tipo b conjugada (Hib)",
+            "Vacina influenza inativada (INF3)",
+            "Vacina meningocócica ACWY conjugada (MenACWY)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "34",
+      "label": "(34) IMUNODEPRIMIDO APÓS EXPOSIÇÃO DE RISCO (avaliar qual agente e formas de transmissão)",
+      "subquestions": [
+        {
+          "var": "(34)imunobiológicos",
+          "text": "(34) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Imunoglobulina humana anti-hepatite B (IGHAHB)",
+            "Imunoglobulina humana antivaricela-zóster (IGHAVZ)",
+            "Imunoglobulina humana antirrábica (IGHAR)",
+            "Imunoglobulina humana antitetânica (IGHAT)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "35",
+      "label": "(35) MICROBIOLOGISTA rotineiramente exposto a isolamento de Neisseria meningitidis",
+      "subquestions": [
+        {
+          "var": "(35)imunobiológicos",
+          "text": "(35) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina meningocócica ACWY conjugada (MenACWY)",
+            "Vacina influenza inativada (INF3)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "36",
+      "label": "(36) NÃO SOROCONVERSÃO APÓS ESQUEMA PRIMÁRIO DA VACINA HEPATITE B",
+      "subquestions": [
+        {
+          "var": "(36)imunobiológicos",
+          "text": "(36) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hepatite B recombinante (HB)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "37",
+      "label": "(37) NEFROPATIAS CRÔNICAS/ HEMODIALISADOS/ SINDROME NEFRÓTICA",
+      "subquestions": [
+        {
+          "var": "(37)imunobiológicos",
+          "text": "(37) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina influenza inativada (INF3)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina varicela (VZ)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "38",
+      "label": "(38) PNEUMOPATIAS CRÔNICAS (DPOC, Enfisema pulmonar, Bronquite crônica, Bronquiectasia, Intersticiais do pulmão, Displasia broncopulmonar, Bronquiectasias, Hipertensão arterial pulmonar)",
+      "subquestions": [
+        {
+          "var": "(38)imunobiológicos",
+          "text": "(38) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina influenza inativada (INF3)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "39",
+      "label": "(39) PNEUMOPATIAS CRÔNICAS em < de 2 anos de idade e com risco\nde descompensação em vigência de febre",
+      "subquestions": [
+        {
+          "var": "(39)imunobiológicos",
+          "text": "(39) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular (DTPa)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "40",
+      "label": "(40) PREMATURIDADE < 33 semanas (até 32 semanas e 6 dias) ou < 1500 gramas de peso ao nascimento",
+      "subquestions": [
+        {
+          "var": "(40)imunobiológicos",
+          "text": "(40) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular (DTPa)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Anticorpo Monoclonal - Nirsevimabe 50 MG"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "41",
+      "label": "(41) PREVENÇÃO DA INFECÇÃO PERINATAL PELO VÍRUS HB",
+      "subquestions": [
+        {
+          "var": "(41)imunobiológicos",
+          "text": "(41) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hepatite B recombinante (HB)",
+            "Imunoglobulina humana anti-hepatite B (IGHAHB)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "42",
+      "label": "(42) PROFISSIONAL DE SAÚDE",
+      "subquestions": [
+        {
+          "var": "(42)imunobiológicos",
+          "text": "(42) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina influenza inativada (INF3)",
+            "Vacina varicela (VZ)",
+            "Vacina sarampo, caxumba e rubéola (tríplice viral)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular tipo adulto (dTpa)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "43",
+      "label": "(43)RECEPTORES DE MULTIPLAS TRANSFUSÕES DE SANGUE",
+      "subquestions": [
+        {
+          "var": "(43)imunobiológicos",
+          "text": "(43) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hepatite B recombinante (HB)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "44",
+      "label": "(44) RN de mães que tiveram Varicela nos últimos 5 dias de gestação ou até 48 hs\napós o parto",
+      "subquestions": [
+        {
+          "var": "(44)imunobiológicos",
+          "text": "(44) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Imunoglobulina humana antivaricela-zóster (IGHAVZ)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "45",
+      "label": "(45) RN PREMATURO APÓS EXPOSIÇÃO DE RISCO, contato direto prolongado com varicela",
+      "subquestions": [
+        {
+          "var": "(45)imunobiológicos",
+          "text": "(45) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Imunoglobulina humana antivaricela-zóster (IGHAVZ)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "46",
+      "label": "(46) RN em situação de RISCO DE TÉTANO NEONATAL",
+      "subquestions": [
+        {
+          "var": "(46)imunobiológicos",
+          "text": "(46) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Imunoglobulina humana antitetânica (IGHAT)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "47",
+      "label": "(47) SUBSTITUIÇÃO DE VACINAS BACTERIANAS POR DTPa em < 2 anos de idade",
+      "subquestions": [
+        {
+          "var": "(47)imunobiológicos",
+          "text": "(47) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina adsorvida difteria, tétano e pertussis acelular (DTPa)",
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "48",
+      "label": "(48) TRANSPLANTADO DE CÉLULAS TRONCO HEMATOPOIÉTICAS- TCTH (O ESQUEMA VACINAL DEVE SER REINICIADO APÓS O TRANSPLANTE)",
+      "subquestions": [
+        {
+          "var": "(48)imunobiológicos",
+          "text": "(48) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular (DTPa)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular tipo adulto (dTpa)",
+            "Vacina Haemophilus influenzae tipo b conjugada (Hib)",
+            "Vacina poliomielite 1, 2, 3 inativada (VIP)",
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina hepatite A (HA)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina influenza inativada (INF3)",
+            "Vacina HPV4 (6, 11, 16 e 18)",
+            "Vacina sarampo, caxumba e rubéola (tríplice viral)",
+            "Vacina febre amarela (FA)",
+            "Vacina varicela (VZ)",
+            "Vacina meningocócica ACWY conjugada (MenACWY)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "49",
+      "label": "(49) TRANSPLANTADO DE ÓRGÃO SÓLIDO (TOS) - Esquema iniciado no pré-transplante deve ser completado, NÃO REPETIR",
+      "subquestions": [
+        {
+          "var": "(49)imunobiológicos",
+          "text": "(49) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular (DTPa)",
+            "Vacina poliomielite 1, 2, 3 inativada (VIP)",
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina sarampo, caxumba e rubéola (tríplice viral)",
+            "Vacina varicela (VZ)",
+            "Vacina Haemophilus influenzae tipo b conjugada (Hib)",
+            "Vacina influenza inativada (INF3)",
+            "Vacina hepatite A adulto (HA)",
+            "Vacina meningocócica ACWY conjugada (MenACWY)",
+            "Vacina HPV4 (6, 11, 16 e 18)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "50",
+      "label": "(50) TRISSOMIAS (Síndrome de Dow- Síndrome de Edwards- Síndrome de Patau- Síndrome de TurnerSíndrome de KlinefelterSíndrome de Warkany)",
+      "subquestions": [
+        {
+          "var": "(50)imunobiológicos",
+          "text": "(50) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina adsorvida difteria, tétano e pertussis (DTP)",
+            "Vacina adsorvida difteria e tétano infantil (DT)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular (DTPa)",
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina hepatite A (HA)",
+            "Vacina meningocócica C conjugada (MenC)",
+            "Vacina Haemophilus influenzae tipo b conjugada (Hib)",
+            "Vacina varicela (VZ)",
+            "Vacina influenza inativada (INF3)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "51",
+      "label": "(51) USUÁRIO CRONICO ACIDO ACETIL SALICÍLICO",
+      "subquestions": [
+        {
+          "var": "(51)imunobiológicos",
+          "text": "(51) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina varicela (VZ)",
+            "Vacina influenza inativada (INF3)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "52",
+      "label": "(52) VÍTIMA DE VIOLÊNCIA SEXUAL/PROFILAXIA APÓS EXPOSIÇÃO DE RISCO",
+      "subquestions": [
+        {
+          "var": "(52)imunobiológico(s)",
+          "text": "(52) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hepatite B recombinante (HB)",
+            "Imunoglobulina humana anti-hepatite B (IGHAHB)",
+            "Vacina HPV4 (6, 11, 16 e 18)",
+            "Vacina hepatite A (HA)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "53",
+      "label": "(53) VIAJANTE oficial governamental ou forças armadas em missão",
+      "subquestions": [
+        {
+          "var": "(53)imunobiológicos",
+          "text": "(53) Imunobiológico(s) solicitado(s):",
+          "options": []
+        }
+      ]
+    },
+    {
+      "value": "54",
+      "label": "(54) PESSOAS COM IDADE A PARTIR DE 60 ANOS, HOSPITALIZADAS OU RESIDENTES EM INSTITUIÇÕES DE LONGA PERMANÊNCIA PARA IDOSOS (ILPI)",
+      "subquestions": [
+        {
+          "var": "(54)imunobiológicos",
+          "text": "(54) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina influenza inativada (INF3)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "55",
+      "label": "(55) IMUNOSSUPRESSÃO TERAPÊUTICA",
+      "subquestions": [
+        {
+          "var": "(55)imunobiológicos",
+          "text": "(55) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina adsorvida difteria, tétano e pertussis (DTP)",
+            "Vacina adsorvida difteria e tétano infantil (DT)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular (DTPa)",
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)",
+            "Vacina poliomielite 1, 2, 3 inativada (VIP)",
+            "Vacina sarampo, caxumba e rubéola (tríplice viral)",
+            "Vacina hepatite A (HA)",
+            "Vacina meningocócica C conjugada (MenC)",
+            "Vacina Haemophilus influenzae tipo b conjugada (Hib)",
+            "Vacina influenza inativada (INF3)",
+            "Vacina HPV4 (6, 11, 16 e 18)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "56",
+      "label": "(56) IMUNOSSUPRESSÃO DEVIDO AO CÂNCER, EM TRATAMENTO DE RADIOTERAPIA E/OU QUIMIOTERAPIA",
+      "subquestions": [
+        {
+          "var": "(56)imunobiológicos",
+          "text": "(56) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina adsorvida difteria, tétano e pertussis (DTP)",
+            "Vacina adsorvida difteria e tétano infantil (DT)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular (DTPa)",
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)",
+            "Vacina poliomielite 1, 2, 3 inativada (VIP)",
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina sarampo, caxumba e rubéola (tríplice viral)",
+            "Vacina febre amarela (FA)",
+            "Vacina hepatite A (HA)",
+            "Vacina meningocócica C conjugada (MenC)",
+            "Vacina Haemophilus influenzae tipo b conjugada (Hib)",
+            "Vacina influenza inativada (INF3)",
+            "Vacina HPV4 (6, 11, 16 e 18)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "57",
+      "label": "(57) PREMATURIDADE TARDIA (entre 34 semanas e 36 semanas e 6 dias)",
+      "subquestions": [
+        {
+          "var": "57_imunobiologico_s_solicitado_s",
+          "text": "(57) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Anticorpo Monoclonal - Nirsevimabe 50 MG",
+            "Anticorpo Monoclonal - Nirsevimabe 100 MG",
+            "Anticorpo Monoclonal - Nirsevimabe 200 MG"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "58",
+      "label": "(58) Terapia CART-cell (receptor de antígeno quimérico da célula T)",
+      "subquestions": [
+        {
+          "var": "58_imunobiologico_s_solicitado_s",
+          "text": "(58) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular (DTPa)",
+            "Vacina adsorvida difteria, tétano e pertussis acelular tipo adulto (dTpa)",
+            "Vacina Haemophilus influenzae tipo b conjugada (Hib)",
+            "Vacina poliomielite 1, 2, 3 inativada (VIP)",
+            "Vacina hepatite B recombinante (HB)",
+            "Vacina hepatite A (HA)",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina influenza inativada (INF3)",
+            "Vacina HPV4 (6, 11, 16 e 18)",
+            "Vacina sarampo, caxumba e rubéola (tríplice viral)",
+            "Vacina febre amarela (FA)",
+            "Vacina varicela (VZ)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "59",
+      "label": "(59) CRIANÇAS de 5 a 11 anos  que fazem parte do grupo especial para uso da vacina COVID-19",
+      "subquestions": [
+        {
+          "var": "59_imunobiologico_s_solicitado_s",
+          "text": "(59) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "vacina COVID-19"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "60",
+      "label": "(60) Usuários de PREP",
+      "subquestions": [
+        {
+          "var": "60_imunobiologico_s_solicitado_s",
+          "text": "(60) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina hepatite A (HA)",
+            "Vacina HPV4 (6, 11, 16 e 18)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "61",
+      "label": "(61) Crianças com idade  < 24 meses (até 1 ano, 11 meses e 29 dias) com cardiopatia congênita com repercussão hemodinâmica (cardiopatia acianótica com uso de medicamentos para insuficiência cardíaca e indicação cirúrgica, hipertensão pulmonar moderada grave, necessidade de uso contínuo de medicamentos específicos)",
+      "subquestions": [
+        {
+          "var": "61_imunobiologico_s_solicitado_s",
+          "text": "(61) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Anticorpo Monoclonal - Nirsevimabe 100 MG",
+            "Anticorpo Monoclonal - Nirsevimabe 200 MG",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "62",
+      "label": "(62) Crianças com idade  < 24 meses (até 1 ano, 11 meses e 29 dias) com doença pulmonar crônica da prematuridade (DPCP- broncodisplasia) prematuros dependente de suporte terapêutico (O2, uso de corticoides e diuréticos)  nos últimos 6 meses antes da segunda sazonalidade",
+      "subquestions": [
+        {
+          "var": "62_imunobiologico_s_solicitado_s",
+          "text": "(62) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Anticorpo Monoclonal - Nirsevimabe 100 MG",
+            "Anticorpo Monoclonal - Nirsevimabe 200 MG",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "63",
+      "label": "(63) Crianças com idade  < 24 meses (até 1 ano, 11 meses e 29 dias) imunocomprometidos graves (inato ou adquirido)- erro inato grave da imunidade, uso de corticoides em altas doses",
+      "subquestions": [
+        {
+          "var": "63_imunobiologico_s_solicitado_s",
+          "text": "(63) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Anticorpo Monoclonal - Nirsevimabe 100 MG",
+            "Anticorpo Monoclonal - Nirsevimabe 200 MG",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "64",
+      "label": "(64) Crianças com idade  < 24 meses (até 1 ano, 11 meses e 29 dias) com Fibrose cística (doença pulmonar grave, alteração persistente em imagem pulmonar, peso/estatura < 10º percentil",
+      "subquestions": [
+        {
+          "var": "64_imunobiologico_s_solicitado_s",
+          "text": "(64) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Anticorpo Monoclonal - Nirsevimabe 100 MG",
+            "Anticorpo Monoclonal - Nirsevimabe 200 MG",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "65",
+      "label": "(65) Crianças com idade  < 24 meses (até 1 ano, 11 meses e 29 dias) com Doenças neuromusculares graves (criança com fraqueza muscular respiratória; Atrofia Muscular Espinhal (AME 0/1); Atrofia Muscular Espinhal com disautonomia respiratória (SMARD1; neuropatias e  distrofias congênitas graves); doenças mitocondriais; miopatias congênitas graves; doença de Pompe – forma infantil (doença de depósito de glicogênio)",
+      "subquestions": [
+        {
+          "var": "65_imunobiologico_s_solicitado_s",
+          "text": "(65) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Anticorpo Monoclonal - Nirsevimabe 100 MG",
+            "Anticorpo Monoclonal - Nirsevimabe 200 MG",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "66",
+      "label": "(66) Crianças com idade  < 24 meses (até 1 ano, 11 meses e 29 dias) com síndrome de Down",
+      "subquestions": [
+        {
+          "var": "66_imunobiologico_s_solicitado_s",
+          "text": "(66) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Anticorpo Monoclonal - Nirsevimabe 100 MG",
+            "Anticorpo Monoclonal - Nirsevimabe 200 MG",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "67",
+      "label": "(67) Crianças com idade  < 24 meses (até 1 ano, 11 meses e 29 dias) com anomalias congênitas das vias aéreas e doenças pulmonares graves (agenesia, hipoplasia pulmonar, cistos broncogênicos, sequestro pulmonar, traqueomalácia grave, estenose traqueal, compressões vasculares, síndromes (pierre Robin, Apert entre outras)",
+      "subquestions": [
+        {
+          "var": "67_imunobiologico_s_solicitado_s",
+          "text": "(67) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Anticorpo Monoclonal - Nirsevimabe 100 MG",
+            "Anticorpo Monoclonal - Nirsevimabe 200 MG",
+            "Vacina pneumocócica 20-valente conjugada (VPC20)",
+            "Vacina hexa acelular (DTPa/Hib/HB/VIP)"
+          ]
+        }
+      ]
+    },
+    {
+      "value": "68",
+      "label": "(68) Adulto vivendo com HIV com contagem de CD4+ < 100",
+      "subquestions": [
+        {
+          "var": "68_imunobiologico_s_solicitado_s",
+          "text": "(68) Imunobiológico(s) solicitado(s):",
+          "options": [
+            "Vacina MPOX 0,5 ml"
+          ]
+        }
+      ]
+    }
+  ]
+}
