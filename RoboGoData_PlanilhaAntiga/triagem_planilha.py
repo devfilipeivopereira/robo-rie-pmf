@@ -304,11 +304,13 @@ def _extrair_ig_e_peso_prescricao(texto: str) -> dict:
             "peso_g": None, "peso_txt": "",
         }
 
-    # 1. Idade Gestacional: 32s6d, 24s1d, 31 semanas, IG 29s, 32 sem e 4 dias
+    # 1. Idade Gestacional: 32s6d, 32+6, 32 6/7, 24s1d, 31 semanas, IG 29s, 32 sem e 4 dias, IG: 31
     for pat_ig in (
-        r"(?:\big[n]?\b|\bidade\s+gestacional\b)?\s*[:=\-]?\s*(\d{2})\s*s\s*(\d)\s*d?\b",
+        r"(?:\big[n]?\b|\bidade\s+gestacional\b)?\s*[:=\-]?\s*(\d{2})\s*s(?:em\.?)?\s*(?:e\s*)?(\d)\s*d?\b",
+        r"(?:\big[n]?\b|\bidade\s+gestacional\b)?\s*[:=\-]?\s*(\d{2})\s*\+\s*(\d)\s*(?:s|sem\w*)?\b",
+        r"(?:\big[n]?\b|\bidade\s+gestacional\b)?\s*[:=\-]?\s*(\d{2})\s+(\d)\s*/\s*7\b",
         r"(?:\big[n]?\b|\bidade\s+gestacional\b)?\s*[:=\-]?\s*(\d{2})\s*(?:semanas?|sem\.?)(?:\s*(?:e\s*)?(\d)\s*(?:dias?|d\b))?",
-        r"(?:\big[n]?\b|\bidade\s+gestacional\b)\s*[:=\-]?\s*(\d{2})\s*s\b",
+        r"(?:\big[n]?\b|\bidade\s+gestacional\b)\s*[:=\-]?\s*(\d{2})\s*s?\b",
         r"prematur\w*[^0-9]{0,18}(\d{2})\s*s\b",
     ):
         m = re.search(pat_ig, t)
@@ -321,10 +323,10 @@ def _extrair_ig_e_peso_prescricao(texto: str) -> dict:
                 ig_txt = f"{s_val}s{d_val}d" if m.lastindex and m.lastindex >= 2 and m.group(2) else f"{s_val} semanas"
                 break
 
-    # 2. Peso ao nascimento: 570g, 1.450g, 1450 gramas, 1,35 kg, PN 1200g, Peso: 980g
+    # 2. Peso ao nascimento: 570g, 1.450g, 1450 gramas, 1,35 kg, PN 1200g, P.N.: 980g, Peso ao nascer: 1380g
     for pat_kg in (
-        r"(?:pn|peso(?:\s+(?:ao\s+)?nasc\w*)?)?\s*[:=\-]?\s*(\d{1}[,\.]\d{1,3})\s*kg\b",
-        r"(?:pn|peso(?:\s+(?:ao\s+)?nasc\w*)?)\s*[:=\-]?\s*(\d{1}[,\.]\d{2,3})\b",
+        r"(?:p\.?\s*n\.?|peso(?:\s+(?:ao\s+|de\s+)?nasc\w*)?)?\s*[:=\-]?\s*(\d{1}[,\.]\d{1,3})\s*kg\b",
+        r"(?:p\.?\s*n\.?|peso(?:\s+(?:ao\s+|de\s+)?nasc\w*)?)\s*[:=\-]?\s*(\d{1}[,\.]\d{2,3})\b",
     ):
         m = re.search(pat_kg, t)
         if m:
@@ -337,8 +339,8 @@ def _extrair_ig_e_peso_prescricao(texto: str) -> dict:
 
     if peso_g is None:
         for pat_g in (
-            r"(?:pn|peso(?:\s+(?:ao\s+)?nasc\w*)?)?\s*[:=\-]?\s*(\d{1}\.\d{3}|\d{3,4})\s*(?:g|gr|gramas?)\b",
-            r"(?:pn|peso(?:\s+(?:ao\s+)?nasc\w*)?)\s*[:=\-]?\s*(\d{3,4})\b",
+            r"(?:p\.?\s*n\.?|peso(?:\s+(?:ao\s+|de\s+)?nasc\w*)?)?\s*[:=\-]?\s*(\d{1}\.\d{3}|\d{3,4})\s*(?:g|gr|gramas?)\b",
+            r"(?:p\.?\s*n\.?|peso(?:\s+(?:ao\s+|de\s+)?nasc\w*)?)\s*[:=\-]?\s*(\d{1}\.\d{3}|\d{3,4})\b",
         ):
             m = re.search(pat_g, t)
             if m:
@@ -367,6 +369,15 @@ def _tem_ig_ou_peso_prematuro_valido(texto: str) -> bool:
 def _chave_e_rotulo_vacina_triagem(nome_vac: str) -> tuple[str, str]:
     t = normalizar_texto(nome_vac)
     t = re.sub(r"pneu[mn]0", "pneumo", t)
+    # Verificar vacinas combinadas/específicas ANTES dos componentes isolados (ex.: Hexa contém DTPa/Hib/HB/VIP)
+    if "hexa" in t:
+        return "hexa", "Hexa acelular"
+    if "imunoglobulina" in t and "hepatite b" in t:
+        return "ighahb", "Imunoglobulina anti-hepatite B (IGHAHB)"
+    if "imunoglobulina" in t and "varicela" in t:
+        return "ighavz", "Imunoglobulina anti-varicela (IGHAVZ)"
+    if "imunoglobulina" in t and "tetan" in t:
+        return "ighat", "Imunoglobulina antitetânica (IGHAT)"
     if _eh_item_pneumo(t):
         return "vpc20", "Pneumocócica 20 (VPC20)"
     if "hepatite a" in t or re.search(r"\bha\b", t):
@@ -383,8 +394,6 @@ def _chave_e_rotulo_vacina_triagem(nome_vac: str) -> tuple[str, str]:
         return "menc", "Meningo C"
     if "varicela" in t or "(vz)" in t:
         return "vz", "Varicela (VZ)"
-    if "hexa" in t:
-        return "hexa", "Hexa acelular"
     if "tipo adulto" in t or "(dtpa)" in t and "adulto" in t:
         return "dtpa_adulto", "dTpa (adulto)"
     if "dtpa" in t or "pertussis acelular" in t:
@@ -1618,19 +1627,24 @@ def cruzar_todos_processos(
             not eh_prep
             and not (eh_cat59_covid and eh_duas_cadernetas)
             and presc_nome_st != "DOC_ERRADO"
-            and not presc_ilegivel
-            and (txt_presc_aud or vacs_ia_aud is not None)
         ):
-            todas_v_presc, vacs_faltando_presc = _conferir_vacinas_na_prescricao(
-                imuno_cod, imuno_orig, txt_presc_aud, vacinas_descritas_ia=vacs_ia_aud
-            )
-            if not todas_v_presc:
-                falt_str = ", ".join(vacs_faltando_presc)
+            if presc_ilegivel and vacs_ia_aud is None:
                 if not imuno_cod.startswith("[REVISAR"):
-                    imuno_cod = f"[REVISAR - VACINA NÃO DESCRITA NA PRESCRIÇÃO] {imuno_cod}"
+                    imuno_cod = f"[REVISAR - PRESCRIÇÃO ILEGÍVEL: CONFIRMAR VACINA(S)] {imuno_cod}"
                 pendencias.append(
-                    f"[Prescrição/Vacina] Vacina(s) solicitada(s) não descrita(s) na prescrição médica: {falt_str}"
+                    "[Prescrição/Vacina] Prescrição manuscrita/ilegível ao OCR — não foi possível confirmar a(s) vacina(s) solicitada(s) descrita(s) na prescrição médica"
                 )
+            elif txt_presc_aud or vacs_ia_aud is not None:
+                todas_v_presc, vacs_faltando_presc = _conferir_vacinas_na_prescricao(
+                    imuno_cod, imuno_orig, txt_presc_aud, vacinas_descritas_ia=vacs_ia_aud
+                )
+                if not todas_v_presc:
+                    falt_str = ", ".join(vacs_faltando_presc)
+                    if not imuno_cod.startswith("[REVISAR"):
+                        imuno_cod = f"[REVISAR - VACINA NÃO DESCRITA NA PRESCRIÇÃO] {imuno_cod}"
+                    pendencias.append(
+                        f"[Prescrição/Vacina] Vacina(s) solicitada(s) não descrita(s) na prescrição médica: {falt_str}"
+                    )
 
         # Regra obrigatória 2: RN prematuro solicitando Hexa acelular precisa ter descrito na
         # prescrição médica IDADE GESTACIONAL e PESO ao nascimento (< 33 sem [até 32s6d] ou < 1500g)
@@ -1639,36 +1653,43 @@ def cruzar_todos_processos(
             (ind_nums and (40 in ind_nums or 57 in ind_nums))
             or any(k in normalizar_texto(f"{ind_orig} {presc_ind_lida} {txt_presc_aud}") for k in ("prematur", "p07", "p 07"))
         )
-        if solicita_hexa and eh_prematuro_ctx and not presc_ilegivel and presc_nome_st != "DOC_ERRADO":
-            ig_sem_p = aud_linha.get("presc_ig_sem")
-            peso_g_p = aud_linha.get("presc_peso_gramas")
-            # Fallback para Gemini API se tiver prematuro_ig_texto / prematuro_peso_texto
-            if ig_sem_p is None and aud_linha.get("prematuro_ig_texto"):
-                ig_sem_p = _extrair_ig_e_peso_prescricao(aud_linha["prematuro_ig_texto"])["ig_sem"]
-            if peso_g_p is None and aud_linha.get("prematuro_peso_texto"):
-                peso_g_p = _extrair_ig_e_peso_prescricao(aud_linha["prematuro_peso_texto"])["peso_g"]
+        if solicita_hexa and eh_prematuro_ctx and presc_nome_st != "DOC_ERRADO":
+            if presc_ilegivel and aud_linha.get("presc_ig_sem") is None and aud_linha.get("presc_peso_gramas") is None:
+                if not ind_cod.startswith("[REVISAR"):
+                    ind_cod = f"[REVISAR - PRESCRIÇÃO ILEGÍVEL: CONFIRMAR IG E PESO (HEXA)] {ind_cod}"
+                pendencias.append(
+                    "[Prescrição/Prematuridade] Prescrição ilegível ao OCR — confirmar visualmente idade gestacional (IG) e peso ao nascimento para Hexa (< 33 sem [até 32s6d] ou < 1500g)"
+                )
+            else:
+                ig_sem_p = aud_linha.get("presc_ig_sem")
+                peso_g_p = aud_linha.get("presc_peso_gramas")
+                # Fallback para Gemini API se tiver prematuro_ig_texto / prematuro_peso_texto
+                if ig_sem_p is None and aud_linha.get("prematuro_ig_texto"):
+                    ig_sem_p = _extrair_ig_e_peso_prescricao(aud_linha["prematuro_ig_texto"])["ig_sem"]
+                if peso_g_p is None and aud_linha.get("prematuro_peso_texto"):
+                    peso_g_p = _extrair_ig_e_peso_prescricao(aud_linha["prematuro_peso_texto"])["peso_g"]
 
-            if ig_sem_p is None and peso_g_p is None:
-                if not ind_cod.startswith("[REVISAR"):
-                    ind_cod = f"[REVISAR - FALTA IG E PESO NA PRESCRIÇÃO (HEXA)] {ind_cod}"
-                pendencias.append(
-                    "[Prescrição/Prematuridade] RN prematuro solicitando Hexa exige descrição da idade gestacional (IG) e do peso ao nascimento na prescrição (< 33 sem [até 32s6d] ou < 1500g)"
-                )
-            elif ig_sem_p is None or peso_g_p is None:
-                faltando_med = "peso ao nascimento" if peso_g_p is None else "idade gestacional (IG)"
-                if not ind_cod.startswith("[REVISAR"):
-                    ind_cod = f"[REVISAR - FALTA {faltando_med.upper()} NA PRESCRIÇÃO (HEXA)] {ind_cod}"
-                pendencias.append(
-                    f"[Prescrição/Prematuridade] Prescrição não informa {faltando_med} — para solicitar Hexa em RN prematuro, é obrigatório constar IG e peso ao nascimento na prescrição (< 33 sem ou < 1500g)"
-                )
-            elif not (int(ig_sem_p) < 33 or int(peso_g_p) < 1500):
-                ig_d_txt = aud_linha.get("presc_ig_texto") or f"{ig_sem_p} semanas"
-                p_d_txt = aud_linha.get("presc_peso_texto") or f"{peso_g_p}g"
-                if not ind_cod.startswith("[REVISAR"):
-                    ind_cod = f"[REVISAR - PREMATURO FORA DO CRITÉRIO HEXA] {ind_cod}"
-                pendencias.append(
-                    f"[Prescrição/Critério] RN prematuro com IG {ig_d_txt} e peso {p_d_txt} não atende ao critério da Hexa (< 33 sem [até 32s6d] ou < 1500g)"
-                )
+                if ig_sem_p is None and peso_g_p is None:
+                    if not ind_cod.startswith("[REVISAR"):
+                        ind_cod = f"[REVISAR - FALTA IG E PESO NA PRESCRIÇÃO (HEXA)] {ind_cod}"
+                    pendencias.append(
+                        "[Prescrição/Prematuridade] RN prematuro solicitando Hexa exige descrição da idade gestacional (IG) e do peso ao nascimento na prescrição (< 33 sem [até 32s6d] ou < 1500g)"
+                    )
+                elif ig_sem_p is None or peso_g_p is None:
+                    faltando_med = "peso ao nascimento" if peso_g_p is None else "idade gestacional (IG)"
+                    if not ind_cod.startswith("[REVISAR"):
+                        ind_cod = f"[REVISAR - FALTA {faltando_med.upper()} NA PRESCRIÇÃO (HEXA)] {ind_cod}"
+                    pendencias.append(
+                        f"[Prescrição/Prematuridade] Prescrição não informa {faltando_med} — para solicitar Hexa em RN prematuro, é obrigatório constar IG e peso ao nascimento na prescrição (< 33 sem ou < 1500g)"
+                    )
+                elif not (int(ig_sem_p) < 33 or int(peso_g_p) < 1500):
+                    ig_d_txt = aud_linha.get("presc_ig_texto") or f"{ig_sem_p} semanas"
+                    p_d_txt = aud_linha.get("presc_peso_texto") or f"{peso_g_p}g"
+                    if not ind_cod.startswith("[REVISAR"):
+                        ind_cod = f"[REVISAR - PREMATURO FORA DO CRITÉRIO HEXA] {ind_cod}"
+                    pendencias.append(
+                        f"[Prescrição/Critério] RN prematuro com IG {ig_d_txt} e peso {p_d_txt} não atende ao critério da Hexa (< 33 sem [até 32s6d] ou < 1500g)"
+                    )
 
         if presc_nome_st == "NOME_DIVERGENTE":
             ind_cod = f"[REVISAR - PRESCRIÇÃO DE OUTRO PACIENTE] {ind_cod}"

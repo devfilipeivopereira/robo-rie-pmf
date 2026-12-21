@@ -172,10 +172,51 @@ def _calcular_idade_anos(dn_str: object, data_ref_str: object = "") -> int | Non
     return None
 
 
+def _mapear_layout_acompanhamento(hdr_ac: list[str]) -> tuple[list[tuple[int, int, int, int | None]], int, int]:
+    """
+    Lê dinamicamente o cabeçalho da aba 'acompanhamento' e retorna:
+      - lista de slots (col_vac_0b, col_dose_0b, col_status_0b, col_nota_0b_ou_None)
+      - índice 0-based da coluna 'Mês de entrada'
+      - largura total da linha
+    """
+    slots_layout: list[tuple[int, int, int, int | None]] = []
+    idx_mes: int | None = None
+    i = 0
+    n = len(hdr_ac)
+    while i < n:
+        h = normalizar_texto(hdr_ac[i])
+        if re.match(r"^vacina\s*\d+$", h):
+            col_vac = i
+            col_dose = i + 1 if i + 1 < n and "dose" in normalizar_texto(hdr_ac[i + 1]) else i + 1
+            col_st = i + 2 if i + 2 < n and "status" in normalizar_texto(hdr_ac[i + 2]) else i + 2
+            col_nota: int | None = None
+            if i + 3 < n and "nota" in normalizar_texto(hdr_ac[i + 3]):
+                col_nota = i + 3
+                i += 4
+            else:
+                i += 3
+            slots_layout.append((col_vac, col_dose, col_st, col_nota))
+            continue
+        if "mes" in h and "entrada" in h:
+            idx_mes = i
+        i += 1
+
+    if not slots_layout:
+        # Fallback padrão caso o cabeçalho esteja vazio: 6 blocos de 4 colunas + Mês de entrada
+        slots_layout = [(6 + s * 4, 7 + s * 4, 8 + s * 4, 9 + s * 4) for s in range(6)]
+    if idx_mes is None:
+        ult_col = max((c_n if c_n is not None else c_s) for _, _, c_s, c_n in slots_layout)
+        idx_mes = ult_col + 1
+    largura = max(len(hdr_ac), idx_mes + 1)
+    return slots_layout, idx_mes, largura
+
+
 def _coletar_celulas_pneumo20_menor_5(
     linhas_ac_por_num: dict[int, list[str]],
+    slots_layout: list[tuple[int, int, int, int | None]] | None = None,
 ) -> list[tuple[int, int, str, int, str]]:
     """Retorna [(linha_1b, col_0b, nome, idade_anos, texto_vacina)] p/ Pneumo 20 em menores de 5 anos."""
+    cols_vac = [s[0] for s in slots_layout] if slots_layout else [6 + s_i * 4 for s_i in range(6)]
     celulas: list[tuple[int, int, str, int, str]] = []
     for ln in sorted(linhas_ac_por_num):
         row = linhas_ac_por_num[ln]
@@ -187,8 +228,7 @@ def _coletar_celulas_pneumo20_menor_5(
         idade = _calcular_idade_anos(dn, car)
         if idade is None or idade >= 5:
             continue
-        for s_i in range(6):
-            col_0b = 6 + s_i * 4  # Colunas G, K, O, S, W, AA (0-based: 6, 10, 14, 18, 22, 26)
+        for col_0b in cols_vac:
             vac = str(row[col_0b]).strip() if col_0b < len(row) else ""
             if vac and canonizar_vacina_solicitada(vac)[0] == "vpc20":
                 celulas.append((ln, col_0b, nome, idade, vac))
@@ -496,7 +536,17 @@ def _garantir_colunas_avaliacao(planilha, ws_cod, hdr_cod: list[str]) -> dict[st
     return mapa
 
 
-def conferir_avaliacoes_godata(dry_run: bool = False):
+def _classificacao_pendente_conferencia(cls_atual: str) -> bool:
+    """
+    Retorna True APENAS quando a classificação atual na CODIFICADO estiver vazia ou for
+    'AGUARDANDO ANÁLISE'. Casos já classificados (Aprazado, Negado, Pendente, Óbito,
+    Duplicado ou ajustados manualmente) NÃO são reconsultados nem sobrescritos.
+    """
+    t = normalizar_texto(cls_atual)
+    return (not t) or ("aguardando" in t)
+
+
+def conferir_avaliacoes_godata(dry_run: bool = False, reprocessar_paciente: str = ""):
     creds = Credentials.from_service_account_file(
         ARQUIVO_CREDENCIAIS,
         scopes=["https://www.googleapis.com/auth/spreadsheets"],
@@ -512,7 +562,7 @@ def conferir_avaliacoes_godata(dry_run: bool = False):
         print("Aba CODIFICADO vazia.")
         return
 
-    # Mapas da aba ORIGINAL: CS curto e vacinas originalmente solicitadas (antes da codificação)
+    # Mapas da aba ORIGINAL: CS curto e vacinas originalmente solicitadas na coluna K
     cs_curto_por_linha: dict[int, str] = {}
     vac_orig_por_chave: dict[tuple[str, str], str] = {}
     vac_orig_por_linha: dict[int, str] = {}
@@ -529,8 +579,6 @@ def conferir_avaliacoes_godata(dry_run: bool = False):
             if idx_nm_o < len(ro) and ro[idx_nm_o].strip():
                 vac_orig_por_chave[(normalizar_carimbo(ro[0]), normalizar_texto(ro[idx_nm_o]))] = vac_o_txt
 
-    aud_por_linha = _carregar_auditoria_anexos()
-
     hdr_c = cod_rows[0]
     idx_car = 0
     idx_nome = hdr_c.index("Nome do paciente")
@@ -540,27 +588,66 @@ def conferir_avaliacoes_godata(dry_run: bool = False):
     idx_vac = hdr_c.index("Imunobiológicos solicitados")
     idx_st = hdr_c.index("STATUS ROBÔ")
     idx_id = hdr_c.index("ID GO.DATA")
+    idx_cls_atual = next(
+        (i for i, h in enumerate(hdr_c) if normalizar_texto(h) == normalizar_texto(COL_CLASSIFICACAO)),
+        None,
+    )
 
-    # Coletar todas as linhas já inseridas no Go.Data com ID
+    alvo_reproc = normalizar_texto(reprocessar_paciente)
+
+    # Coletar APENAS as linhas inseridas no Go.Data ainda pendentes (vazio ou AGUARDANDO ANÁLISE),
+    # preservando integralmente os casos já classificados/alterados manualmente.
     linhas_inseridas: list[tuple[int, list[str], str]] = []
+    pulados_ja_classificados = 0
+    ativos_por_nome_mae: dict[tuple[str, str], list[tuple[int, str, str]]] = {}
+    ativos_por_nome: dict[str, list[tuple[int, str, str]]] = {}
+
     for nl, r in enumerate(cod_rows[1:], start=2):
         rp = r + [""] * (len(hdr_c) - len(r))
         if not normalizar_texto(rp[idx_st]).startswith("inserido"):
             continue
         vid = str(rp[idx_id]).strip()
-        if vid:
+        if not vid:
+            continue
+        cls_atual = rp[idx_cls_atual].strip() if idx_cls_atual is not None else ""
+        nm_a = normalizar_texto(rp[idx_nome])
+        mae_a = normalizar_texto(rp[idx_mae]) if idx_mae is not None else ""
+
+        if alvo_reproc:
+            if alvo_reproc in nm_a:
+                linhas_inseridas.append((nl, rp, vid))
+            continue
+
+        if _classificacao_pendente_conferencia(cls_atual):
             linhas_inseridas.append((nl, rp, vid))
+        else:
+            pulados_ja_classificados += 1
+            # Indexa casos já avaliados na planilha (sem reconsultar) para detecção de duplicados/mesclados
+            cls_norm_a = normalizar_texto(cls_atual)
+            if not any(k in cls_norm_a for k in ("duplicado", "nao localizado")):
+                info_a = (nl, vid, cls_atual)
+                if nm_a:
+                    ativos_por_nome.setdefault(nm_a, []).append(info_a)
+                    if mae_a:
+                        ativos_por_nome_mae.setdefault((nm_a, mae_a), []).append(info_a)
 
     if not linhas_inseridas:
-        print("Nenhum caso inserido com ID GO.DATA encontrado na aba CODIFICADO.")
+        if alvo_reproc:
+            print(f"Nenhum caso inserido encontrado para o paciente '{reprocessar_paciente}'.")
+        else:
+            print(
+                f"Nenhum caso pendente ('AGUARDANDO ANÁLISE' ou em branco) para conferir no Go.Data "
+                f"({pulados_ja_classificados} caso(s) já classificado(s) preservado(s) sem sobrescrever)."
+            )
         return
 
-    print(f"Consultando {len(linhas_inseridas)} caso(s) no Go.Data (somente leitura)...")
+    print(
+        f"Consultando {len(linhas_inseridas)} caso(s) pendente(s) no Go.Data (somente leitura) | "
+        f"{pulados_ja_classificados} caso(s) já avaliado(s) preservado(s) sem sobrescrever..."
+    )
     por_vid, pt = _login_e_buscar_casos_godata([vid for _, _, vid in linhas_inseridas])
 
-    # Índice de casos ativos na própria aba CODIFICADO para reconhecer IDs excluídos/mesclados por duplicidade
-    ativos_por_nome_mae: dict[tuple[str, str], list[tuple[int, str, str]]] = {}
-    ativos_por_nome: dict[str, list[tuple[int, str, str]]] = {}
+    # Completa o índice de ativos com os casos retornados agora pelo Go.Data
     for nl_a, rp_a, vid_a in linhas_inseridas:
         caso_a = por_vid.get(vid_a)
         if not caso_a:
@@ -583,6 +670,9 @@ def conferir_avaliacoes_godata(dry_run: bool = False):
     if ws_ac is None:
         raise RuntimeError(f"Aba '{ABA_ACOMPANHAMENTO}' não encontrada na planilha de trabalho.")
     ac_rows = ws_ac.get_all_values()
+    hdr_ac = ac_rows[0] if ac_rows else []
+    slots_layout, idx_mes_ac, largura_ac = _mapear_layout_acompanhamento(hdr_ac)
+    num_slots_ac = len(slots_layout)
 
     ac_existentes: dict[tuple[str, str], tuple[int, list[str]]] = {}
     linhas_ac_por_num: dict[int, list[str]] = {}
@@ -592,7 +682,7 @@ def conferir_avaliacoes_godata(dry_run: bool = False):
         car_a = normalizar_carimbo(ra[0]) if len(ra) > 0 else ""
         if nome_a:
             ultima_linha_ac = idx_ac
-            row_pad = ra + [""] * max(0, 31 - len(ra))
+            row_pad = ra + [""] * max(0, largura_ac - len(ra))
             ac_existentes[(car_a, normalizar_texto(nome_a))] = (idx_ac, row_pad)
             linhas_ac_por_num[idx_ac] = row_pad
 
@@ -688,16 +778,17 @@ def conferir_avaliacoes_godata(dry_run: bool = False):
             if ch not in mapa_sol:
                 mapa_sol[ch] = nm_ac
 
-        # Vacinas pedidas na ORIGINAL ou na prescrição e retiradas antes da digitação no Go.Data
+        # Vacinas pedidas na coluna K ('Imunobiológicos solicitados') da ORIGINAL e retiradas antes do Go.Data
+        # Regra confirmada: incluir como 'Negada' na aba acompanhamento APENAS vacinas listadas na coluna K
+        # (não puxar vacinas extras que constem somente na prescrição médica).
         car_txt = normalizar_carimbo(rp[idx_car])
         nome_pac = rp[idx_nome].strip()
         chave_pac = (car_txt, normalizar_texto(nome_pac))
         txt_vac_orig = vac_orig_por_chave.get(chave_pac) or vac_orig_por_linha.get(nl, "")
         mapa_orig = _extrair_vacinas_original(txt_vac_orig)
-        mapa_extra_presc = _extrair_vacinas_extras_prescricao(aud_por_linha.get(nl), mapa_sol)
 
         retiradas_pre: dict[str, str] = {}
-        for ch, nm_ac in {**mapa_orig, **mapa_extra_presc}.items():
+        for ch, nm_ac in mapa_orig.items():
             if ch not in mapa_sol and ch not in mapa_apraz:
                 retiradas_pre[ch] = nm_ac
 
@@ -770,66 +861,75 @@ def conferir_avaliacoes_godata(dry_run: bool = False):
                     dose_n = "DU" if ch in CHAVES_DOSE_UNICA else "D1"
                     slots.append((nm_ac, dose_n, "Negada"))
 
-            # Vacinas solicitadas na ORIGINAL / prescrição e retiradas antes do Go.Data -> Negada
+            # Vacinas solicitadas na coluna K ('Imunobiológicos solicitados') da ORIGINAL e retiradas antes do Go.Data -> Negada
             for ch, nm_ac in retiradas_pre.items():
                 dose_n = "DU" if ch in CHAVES_DOSE_UNICA else "D1"
                 slots.append((nm_ac, dose_n, "Negada"))
 
-            if len(slots) > 6:
-                exced = ", ".join(s[0] for s in slots[6:])
+            if len(slots) > num_slots_ac:
+                exced = ", ".join(s[0] for s in slots[num_slots_ac:])
                 alertas_excesso_slots.append(
-                    f"L{nl} ({nome_pac}): {len(slots)} vacinas (limite de 6 slots) — excedente: {exced}"
+                    f"L{nl} ({nome_pac}): {len(slots)} vacinas (limite de {num_slots_ac} slots) — excedente: {exced}"
                 )
 
             if chave_pac in ac_existentes:
                 cont["ja_no_acomp"] += 1
-                # Se a linha já existe, ainda não foi evoluída/atribuída e faltam vacinas pré-Go.Data,
-                # complementa nos próximos slots vazios SEM duplicar a linha!
                 ln_ex, row_ex = ac_existentes[chave_pac]
                 evoluido_ex = normalizar_texto(row_ex[4]) == "true"
                 feito_por_ex = row_ex[5].strip()
-                if retiradas_pre and not evoluido_ex and not feito_por_ex:
+                # Se solicitado reprocessamento explícito (--reprocessar-paciente), refaz todos os slots de vacina
+                if alvo_reproc:
+                    for s_i, (col_v, col_d, col_s, col_n) in enumerate(slots_layout):
+                        if s_i < len(slots):
+                            v_nm, v_dose, v_st = slots[s_i]
+                        else:
+                            v_nm, v_dose, v_st = "", "", ""
+                        rng_slot = f"{rowcol_to_a1(ln_ex, col_v + 1)}:{rowcol_to_a1(ln_ex, col_s + 1)}"
+                        updates_ac_existentes.append({"range": rng_slot, "values": [[v_nm, v_dose, v_st]]})
+                        row_ex[col_v] = v_nm
+                        row_ex[col_d] = v_dose
+                        row_ex[col_s] = v_st
+                    cont["complementados_acomp"] += 1
+                elif retiradas_pre and not evoluido_ex and not feito_por_ex:
                     chaves_na_linha: set[str] = set()
-                    slots_livres: list[int] = []
-                    for s_i in range(6):
-                        v_ex = row_ex[6 + s_i * 4].strip()
+                    slots_livres: list[tuple[int, int, int, int | None]] = []
+                    for sl_cols in slots_layout:
+                        v_ex = row_ex[sl_cols[0]].strip()
                         if v_ex:
                             chaves_na_linha.add(canonizar_vacina_solicitada(v_ex)[0])
                         else:
-                            slots_livres.append(s_i)
+                            slots_livres.append(sl_cols)
                     faltantes_pre = [
                         (nm_ac, "DU" if ch in CHAVES_DOSE_UNICA else "D1", "Negada")
                         for ch, nm_ac in retiradas_pre.items()
                         if ch not in chaves_na_linha
                     ]
                     if faltantes_pre and slots_livres:
-                        for (v_nm, v_dose, v_st), s_i in zip(faltantes_pre, slots_livres):
-                            c_ini = 7 + s_i * 4  # 1-based (G=7, K=11, O=15, S=19, W=23, AA=27)
-                            rng_slot = f"{rowcol_to_a1(ln_ex, c_ini)}:{rowcol_to_a1(ln_ex, c_ini + 2)}"
+                        for (v_nm, v_dose, v_st), (col_v, col_d, col_s, _col_n) in zip(faltantes_pre, slots_livres):
+                            rng_slot = f"{rowcol_to_a1(ln_ex, col_v + 1)}:{rowcol_to_a1(ln_ex, col_s + 1)}"
                             updates_ac_existentes.append({"range": rng_slot, "values": [[v_nm, v_dose, v_st]]})
-                            row_ex[6 + s_i * 4] = v_nm
-                            row_ex[7 + s_i * 4] = v_dose
-                            row_ex[8 + s_i * 4] = v_st
+                            row_ex[col_v] = v_nm
+                            row_ex[col_d] = v_dose
+                            row_ex[col_s] = v_st
                         cont["complementados_acomp"] += 1
                 continue
 
             cs_curto = _encurtar_cs(rp[idx_cs], cs_curto_por_linha.get(nl, ""))
-            linha_ac: list[object] = [
-                car_txt,
-                nome_pac,
-                rp[idx_dn].strip(),
-                cs_curto,
-                False,  # Col E: EVOLUÍDO (checkbox FALSE)
-                "",     # Col F: Feito por
-            ]
-            # 6 slots de vacina (colunas G..AD = 24 colunas)
-            for idx_slot in range(6):
+            linha_ac: list[object] = [""] * largura_ac
+            linha_ac[0] = car_txt
+            linha_ac[1] = nome_pac
+            linha_ac[2] = rp[idx_dn].strip()
+            linha_ac[3] = cs_curto
+            linha_ac[4] = False  # Col E: EVOLUÍDO (checkbox FALSE)
+            linha_ac[5] = ""     # Col F: Feito por
+            for idx_slot, (col_v, col_d, col_s, col_n) in enumerate(slots_layout):
                 if idx_slot < len(slots):
                     v_nm, v_dose, v_st = slots[idx_slot]
-                    linha_ac.extend([v_nm, v_dose, v_st, ""])
-                else:
-                    linha_ac.extend(["", "", "", ""])
-            linha_ac.append("")  # Col AE (30): placeholder fórmula =MONTH(A{row})
+                    linha_ac[col_v] = v_nm
+                    linha_ac[col_d] = v_dose
+                    linha_ac[col_s] = v_st
+                    if col_n is not None:
+                        linha_ac[col_n] = ""
 
             novas_linhas_ac.append(linha_ac)
             ln_nova_ac = ultima_linha_ac + len(novas_linhas_ac)
@@ -838,22 +938,23 @@ def conferir_avaliacoes_godata(dry_run: bool = False):
             linhas_ac_por_num[ln_nova_ac] = row_nova_str
             cont["novos_no_acomp"] += 1
 
-    celulas_pneumo_menor5 = _coletar_celulas_pneumo20_menor_5(linhas_ac_por_num)
+    celulas_pneumo_menor5 = _coletar_celulas_pneumo20_menor_5(linhas_ac_por_num, slots_layout=slots_layout)
 
     print("\n=== RESUMO DA CONFERÊNCIA NO GO.DATA ===")
     print(
-        f"Casos consultados: {cont['consultados']} | Duplicados/mesclados (ativos em outra linha): {cont['duplicado_mesclado']} | "
+        f"Casos pendentes consultados: {cont['consultados']} | Já classificados preservados (não sobrescritos): {pulados_ja_classificados} | "
+        f"Duplicados/mesclados (ativos em outra linha): {cont['duplicado_mesclado']} | "
         f"Não localizados: {cont['nao_encontrados_gd']}\n"
         f"  - AGUARDANDO ANÁLISE:      {cont['aguardando']}\n"
         f"  - Aprazado:                {cont['aprazado']} (OK={cont['aprazado_ok']} | Parcial/Revisar={cont['aprazado_parcial']})\n"
         f"  - Negado:                  {cont['negado']}\n"
         f"  - Pendente de informações: {cont['pendente']}\n"
         f"  - Óbito:                   {cont['obito']}\n"
-        f"Aba '{ws_ac.title}': já existentes={cont['ja_no_acomp']} "
-        f"(complementados c/ negadas pré-Go.Data={cont['complementados_acomp']}) | novos a repassar={cont['novos_no_acomp']}"
+        f"Aba '{ws_ac.title}' ({num_slots_ac} slots de vacina): já existentes={cont['ja_no_acomp']} "
+        f"(atualizados/complementados={cont['complementados_acomp']}) | novos a repassar={cont['novos_no_acomp']}"
     )
     if resumo_retiradas_pre:
-        print("\n[INFO] Vacinas retiradas na codificação (incluídas como 'Negada' em acompanhamento):")
+        print("\n[INFO] Vacinas da coluna K retiradas na codificação (incluídas como 'Negada' em acompanhamento):")
         for r_pre in resumo_retiradas_pre:
             print(" ", r_pre)
     if alertas_parcial:
@@ -861,7 +962,7 @@ def conferir_avaliacoes_godata(dry_run: bool = False):
         for a in alertas_parcial:
             print(" ", a)
     if alertas_excesso_slots:
-        print("\n[ALERTA] Casos com mais de 6 vacinas (verificar manualmente):")
+        print(f"\n[ALERTA] Casos com mais de {num_slots_ac} vacinas (verificar manualmente):")
         for ex in alertas_excesso_slots:
             print(" ", ex)
     if duplicados_mesclados_det:
@@ -960,11 +1061,11 @@ def conferir_avaliacoes_godata(dry_run: bool = False):
         linha_ini_ac = ultima_linha_ac + 1
         for offset, linha_ac in enumerate(novas_linhas_ac):
             ln_dest = linha_ini_ac + offset
-            linha_ac[30] = f"=MONTH(A{ln_dest})"
+            linha_ac[idx_mes_ac] = f"=MONTH(A{ln_dest})"
 
         linhas_nec = linha_ini_ac + len(novas_linhas_ac) + 20
-        if ws_ac.row_count < linhas_nec:
-            ws_ac.resize(rows=linhas_nec, cols=max(ws_ac.col_count, 31))
+        if ws_ac.row_count < linhas_nec or ws_ac.col_count < largura_ac:
+            ws_ac.resize(rows=max(ws_ac.row_count, linhas_nec), cols=max(ws_ac.col_count, largura_ac))
 
         ws_ac.update(
             range_name=f"A{linha_ini_ac}",
@@ -1006,11 +1107,16 @@ def conferir_avaliacoes_godata(dry_run: bool = False):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Confere avaliações no Go.Data, atualiza CODIFICADO e repassa Aprazados/Negados à aba Acompanhamento."
+        description="Confere avaliações no Go.Data (somente pendentes/AGUARDANDO ANÁLISE), atualiza CODIFICADO e repassa Aprazados/Negados à aba Acompanhamento."
     )
     parser.add_argument("--dry-run", action="store_true", help="Simula sem gravar nas planilhas.")
+    parser.add_argument(
+        "--reprocessar-paciente",
+        default="",
+        help="Reprocessa explicitamente apenas um paciente específico (por nome) na CODIFICADO e na aba acompanhamento.",
+    )
     args = parser.parse_args()
-    conferir_avaliacoes_godata(dry_run=args.dry_run)
+    conferir_avaliacoes_godata(dry_run=args.dry_run, reprocessar_paciente=args.reprocessar_paciente)
 
 
 if __name__ == "__main__":
