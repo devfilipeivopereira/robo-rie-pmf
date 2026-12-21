@@ -8,7 +8,7 @@ Este arquivo define a **regra permanente de trabalho** e o contexto técnico obr
 
 Sempre que concluir uma alteração, correção, melhoria ou nova funcionalidade em qualquer projeto deste repositório, execute **automaticamente** as 10 etapas abaixo (sem interromper o desenvolvimento para pedir confirmações desnecessárias):
 
-1. **Testar e validar:** verifique se as alterações estão funcionando corretamente, executando `python -m compileall -q` e todos os testes disponíveis (`python -m unittest discover -s RoboTirarnotaRIE/tests -v`, `--dry-run`, etc.).
+1. **Testar e validar:** verifique se as alterações estão funcionando corretamente, executando `python -m compileall -q` e todos os testes disponíveis (`python -m unittest discover -s RoboTirarnotaRIE/tests -v`, `--dry-run`, etc.). Sempre que alterar `painel_crie.py`, `triagem_planilha.py`, `teste_pessoal.py`, `conferir_avaliacoes_godata.py` ou `atualizar_planilha_oficial_2026.py` em `RoboGoData_PlanilhaAntiga`, execute automaticamente `gerar_exe.bat` no ambiente de produção para atualizar o `PainelCRIE_GoData.exe` (mantendo o `.exe` fora do Git) e valide `--worker contadores`, garantindo que todos os atalhos da Área de Trabalho da equipe abram sempre a versão atualizada.
 2. **Atualizar toda a documentação afetada (em português do Brasil — `pt-BR`):**
    - `README.md` — apresentação e funcionamento do projeto.
    - `CHANGELOG.md` — histórico das alterações, com datas (`AAAA-MM-DD`).

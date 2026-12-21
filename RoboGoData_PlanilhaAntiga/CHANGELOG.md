@@ -2,6 +2,10 @@
 
 ---
 
+## [2026-12-21] — Recompilação Automática do `PainelCRIE_GoData.exe` na Regra Permanente
+### Alterado
+- Adicionada à regra permanente (`AGENTS.md` e `.agents/rules/robo-rie-pmf.md`) a recompilação e atualização automática do `PainelCRIE_GoData.exe` via `gerar_exe.bat` sempre que qualquer script principal do painel for modificado.
+
 ## [2026-12-21] — Instalador de Atalho na Área de Trabalho (`Criar_Atalho_PainelCRIE.bat`)
 ### Adicionado
 - Script `Criar_Atalho_PainelCRIE.bat` para que qualquer pessoa da equipe crie com um clique o atalho `Painel CRIE - Go.Data` na própria Área de Trabalho apontando para o executável no servidor (sem precisar reinstalar quando as regras forem atualizadas).

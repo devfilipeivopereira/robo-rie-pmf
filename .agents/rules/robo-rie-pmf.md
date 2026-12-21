@@ -10,7 +10,7 @@ Esta regra aplica-se automaticamente a todos os projetos deste repositório (`Ro
 
 Sempre que concluir uma alteração, correção, melhoria ou nova funcionalidade, executar automaticamente (sem interromper o fluxo com confirmações desnecessárias):
 
-1. **Testar e validar:** executar `python -m compileall -q` e todos os testes automatizados disponíveis (`unittest`, `--dry-run`, etc.).
+1. **Testar e validar:** executar `python -m compileall -q` e todos os testes automatizados disponíveis (`unittest`, `--dry-run`, etc.). Em alterações nos scripts do Painel CRIE (`RoboGoData_PlanilhaAntiga`: `painel_crie.py`, `triagem_planilha.py`, `teste_pessoal.py`, `conferir_avaliacoes_godata.py`, `atualizar_planilha_oficial_2026.py`), recompilar automaticamente o `PainelCRIE_GoData.exe` via `gerar_exe.bat` no servidor para que todos os atalhos da Área de Trabalho da equipe recebam a versão nova (mantendo o `.exe` fora do Git).
 2. **Atualizar documentação em português:** manter atualizados todos os arquivos afetados no projeto e na raiz:
    - `README.md` — apresentação e funcionamento do projeto.
    - `CHANGELOG.md` — histórico das alterações com datas (`AAAA-MM-DD`).

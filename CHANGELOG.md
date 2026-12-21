@@ -4,6 +4,10 @@ Todas as mudanças relevantes nos projetos deste repositório são registradas n
 
 ---
 
+## [2026-12-21] — Recompilação Automática do `PainelCRIE_GoData.exe` na Regra Permanente
+### Alterado
+- Gravada nas regras permanentes (`.agents/rules/robo-rie-pmf.md` e `AGENTS.md`) a obrigação de recompilar e atualizar automaticamente o `PainelCRIE_GoData.exe` no servidor sempre que qualquer regra do Painel CRIE for alterada, garantindo atualização automática para todos os atalhos da Área de Trabalho da equipe (mantendo o `.exe` fora do Git).
+
 ## [2026-12-21] — Instalador de Atalho na Área de Trabalho (`Criar_Atalho_PainelCRIE.bat`)
 ### Adicionado
 - **`RoboGoData_PlanilhaAntiga/Criar_Atalho_PainelCRIE.bat`:** cria automaticamente o atalho `Painel CRIE - Go.Data` na Área de Trabalho de qualquer operador, apontando dinamicamente para a pasta compartilhada onde o executável reside.
