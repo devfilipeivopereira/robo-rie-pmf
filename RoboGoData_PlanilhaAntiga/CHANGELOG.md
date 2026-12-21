@@ -2,6 +2,14 @@
 
 ---
 
+## [2026-12-21] — Reformulação Institucional dos Documentos de Instrução RIE e Anexo Padrão
+### Adicionado
+- Documento anexável padrão `Documentos_Instrucao_RIE/Paciente_Sem_Historico_Vacinal.pdf` (e `.docx`) para que as salas de vacina anexem ao formulário quando o paciente não possuir registro vacinal na caderneta física, CELK ou SIPNI após esgotar todas as buscas.
+
+### Alterado
+- Reformulação visual e de conteúdo de `01_Guia_Completo_Salas_de_Vacina_Formulario_Novo_RIE`, `02_Resumo_de_Mesa_Salas_de_Vacina_RIE`, `03_Guia_Completo_Medicos_Prescritores_RIE` e `04_Resumo_de_Mesa_Medicos_Prescritores_RIE` (`.pdf` e `.docx`), adotando o timbre oficial da SMS Florianópolis / DVS / VE e formatação institucional da `Nota Técnica Nº 05/2026`.
+- Incorporadas integralmente as revisões da equipe: fluxo estadual 2027 com lista fechada e necessidade de reenvio completo em caso de pendência (apenas nos guias de sala de vacina); busca prévia em caderneta física/CELK/SIPNI; ordem atualizada no guia 01 (Passo a Passo logo após a apresentação); critérios de NIC 2/3 e AIS (exigindo prescrição médica e retirando NIC 1); HPV4 em PVHA e PrEP acima de 45 anos sem limite máximo de idade; regra exclusiva de `>= 85` anos para VPC20 isolada; contraindicação de VPC20 para quem tem `2 doses VPP23` ou `1 VPC13/15 + 1 VPP23`; descrição obrigatória de imunossupressão terapêutica em doenças autoimunes/reumatológicas; esquemas diferenciados de HB, VTV/SCR, FA e Influenza com doses das salas de vacina; unificação das tabelas no guia médico (sem códigos de categoria, sem citações ao Go.Data e sem asteriscos órfãos).
+
 ## [2026-12-21] — Recompilação Automática do `PainelCRIE_GoData.exe` na Regra Permanente
 ### Alterado
 - Adicionada à regra permanente (`AGENTS.md` e `.agents/rules/robo-rie-pmf.md`) a recompilação e atualização automática do `PainelCRIE_GoData.exe` via `gerar_exe.bat` sempre que qualquer script principal do painel for modificado.

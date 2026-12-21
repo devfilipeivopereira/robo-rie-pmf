@@ -40,3 +40,8 @@
 - `SPREADSHEET_TRABALHO_ID`, `SPREADSHEET_OFICIAL_ID`, `GOOGLE_SHEET_NAME`, `GOOGLE_CREDENTIALS_FILE`
 - `ABA_ORIGINAL`, `ABA_CODIFICADO`, `ABA_ACOMPANHAMENTO`, `ABA_RESPOSTAS_OFICIAL`, `ABA_INSERIDOS_OFICIAL`, `LINHA_INICIAL_RESPOSTAS`, `NOME_DIGITADOR`
 - `GODATA_HEADLESS`, `GODATA_LIMITE_LINHAS`, `GEMINI_API_KEY` (opcional)
+
+## 4. Documentos Institucionais de Apoio (`Documentos_Instrucao_RIE/`)
+- `01_Guia_Completo_Salas_de_Vacina_Formulario_Novo_RIE` e `02_Resumo_de_Mesa_Salas_de_Vacina_RIE` (`.pdf`/`.docx`): orientam salas de vacina sobre o fluxo 2027 com lista fechada, necessidade de reenvio completo em pendências, busca prévia em caderneta/CELK/SIPNI, fluxos diretos no CS (violência sexual, `>= 85` anos só VPC20, NIC 2/3 com receita, PrEP) e as 40 categorias do formulário novo.
+- `03_Guia_Completo_Medicos_Prescritores_RIE` e `04_Resumo_de_Mesa_Medicos_Prescritores_RIE` (`.pdf`/`.docx`): orientam prescritores sem códigos de formulário nem termos internos, detalhando critérios do Manual CRIE 6ª ed., NT nº 05/2026 (VPC20), doenças autoimunes com imunossupressão terapêutica e HPV4 em PVHA/PrEP sem limite máximo de idade acima de 45 anos.
+- `Paciente_Sem_Historico_Vacinal.pdf` (e `.docx`): declaração padrão anexável no formulário quando o paciente não possui histórico vacinal após esgotar buscas na caderneta física, CELK e SIPNI.

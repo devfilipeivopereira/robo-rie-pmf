@@ -9,6 +9,7 @@
 - **Etapa 2 (`teste_pessoal.py`):** digitação de casos aprovados no Go.Data com auditoria pré-salvamento, captura de `ID GO.DATA` e tratamento de `Possible duplicates`.
 - **Etapa 3 (`conferir_avaliacoes_godata.py`):** consulta API Go.Data em modo somente leitura **exclusivamente para casos com classificação vazia ou `AGUARDANDO ANÁLISE`** (protegendo alterações manuais nos casos já avaliados), mapeia dinamicamente todos os blocos `VACINA 1..N` (suportando 6, 7 ou mais vacinas e preservando `Mês de entrada`), inclui como `Negada` apenas vacinas da coluna K (`Imunobiológicos solicitados`) sem puxar extras da prescrição médica, destaca `Pneumo 20` em `< 5` anos e oferece `--reprocessar-paciente`.
 - **Etapa 4 (`atualizar_planilha_oficial_2026.py`):** atualização de `Respostas 2026` e `Inseridos no SIALE`.
+- **Documentos de Instrução (`Documentos_Instrucao_RIE/`):** guias completos e resumos de mesa de 1 página para Salas de Vacina (`01`, `02`) e Médicos Prescritores (`03`, `04`), além do anexo padrão `Paciente_Sem_Historico_Vacinal.pdf` (e `.docx`), todos padronizados com o timbre oficial da SMS Florianópolis / DVS / VE (estilo Nota Técnica) e atualizados conforme Manual CRIE 6ª ed., NT nº 05/2026 (VPC20), NT nº 32/2026 (NIC 2/3) e NTC nº 10/2026 (HPV4 em PVHA/PrEP > 45 anos).
 - **Versão no GitHub:** 100% sanitizada usando `env_loader.py` + `.env.example`, validada com `python -m compileall`.
 
 ## 2. Pendências e Próximos Passos

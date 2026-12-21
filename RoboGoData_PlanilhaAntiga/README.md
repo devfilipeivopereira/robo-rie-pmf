@@ -55,7 +55,7 @@ O projeto resolve o processamento diário de requisições de vacinas especiais 
 | `atualizar_planilha_oficial_2026.py` | Etapa 4: Atualização da planilha oficial RIE 2026 |
 | `env_loader.py` | Carregador leve de variáveis de ambiente a partir do `.env` local |
 | `godata_listas_cache.json` | Cache de referência das 51 salas de vacina, 68 indicações e vacinas do Go.Data (sem dados de pacientes) |
-| `Documentos_Instrucao_RIE/` | Guias de mesa, manuais para salas de vacina/prescritores e notas técnicas oficiais |
+| `Documentos_Instrucao_RIE/` | Guias completos (`01`, `03`), resumos de mesa (`02`, `04`), anexo `Paciente_Sem_Historico_Vacinal` (`.pdf`/`.docx`) e notas técnicas oficiais |
 | `atualizar_robo.py`, `inspecionar_godata.py`, `ler_planilha.py`, `salvar.py`, `teste_godata.py`, `teste_robo.py` | Scripts auxiliares de diagnóstico e testes manuais de desenvolvimento |
 | `requirements.txt` | Dependências Python do projeto |
 | `.env.example` | Modelo de variáveis de ambiente (copiar para `.env` e preencher localmente) |
